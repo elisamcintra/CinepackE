@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T18:15:07.522Z",
+  "title": "Design System: CineMatch",
+  "extensions": {
+    "colorMeta": {
+      "bm-manteiga": {
+        "role": "primary",
+        "displayName": "Manteiga",
+        "canonical": "oklch(87.9% 0.162 91)",
+        "tonalRamp": [
+          "oklch(15% 0.095 91)",
+          "oklch(26% 0.143 91)",
+          "oklch(37% 0.162 91)",
+          "oklch(48% 0.162 91)",
+          "oklch(60% 0.162 91)",
+          "oklch(72% 0.150 91)",
+          "oklch(84% 0.100 91)",
+          "oklch(95% 0.035 91)"
+        ]
+      },
+      "bm-cereja": {
+        "role": "primary",
+        "displayName": "Cereja",
+        "canonical": "oklch(57.1% 0.209 21)",
+        "tonalRamp": [
+          "oklch(15% 0.122 21)",
+          "oklch(26% 0.185 21)",
+          "oklch(37% 0.209 21)",
+          "oklch(48% 0.209 21)",
+          "oklch(60% 0.209 21)",
+          "oklch(72% 0.194 21)",
+          "oklch(84% 0.129 21)",
+          "oklch(95% 0.046 21)"
+        ]
+      },
+      "bm-cereja-escuro": {
+        "role": "primary",
+        "displayName": "Cereja-escuro",
+        "canonical": "oklch(49.3% 0.179 20)",
+        "tonalRamp": [
+          "oklch(15% 0.105 20)",
+          "oklch(26% 0.158 20)",
+          "oklch(37% 0.179 20)",
+          "oklch(48% 0.179 20)",
+          "oklch(60% 0.179 20)",
+          "oklch(72% 0.166 20)",
+          "oklch(84% 0.111 20)",
+          "oklch(95% 0.039 20)"
+        ]
+      },
+      "bm-chocolate": {
+        "role": "neutral",
+        "displayName": "Chocolate",
+        "canonical": "oklch(24.1% 0.027 35)",
+        "tonalRamp": [
+          "oklch(15% 0.016 35)",
+          "oklch(26% 0.024 35)",
+          "oklch(37% 0.027 35)",
+          "oklch(48% 0.027 35)",
+          "oklch(60% 0.027 35)",
+          "oklch(72% 0.025 35)",
+          "oklch(84% 0.017 35)",
+          "oklch(95% 0.006 35)"
+        ]
+      },
+      "bm-balde": {
+        "role": "neutral",
+        "displayName": "Balde",
+        "canonical": "oklch(98.1% 0.018 81)",
+        "tonalRamp": [
+          "oklch(15% 0.010 81)",
+          "oklch(26% 0.015 81)",
+          "oklch(37% 0.018 81)",
+          "oklch(48% 0.018 81)",
+          "oklch(60% 0.018 81)",
+          "oklch(72% 0.016 81)",
+          "oklch(84% 0.011 81)",
+          "oklch(95% 0.004 81)"
+        ]
+      },
+      "campo-branco": {
+        "role": "neutral",
+        "displayName": "Branco de campo",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.007 90)",
+          "oklch(26% 0.011 90)",
+          "oklch(37% 0.012 90)",
+          "oklch(48% 0.012 90)",
+          "oklch(60% 0.012 90)",
+          "oklch(72% 0.011 90)",
+          "oklch(84% 0.007 90)",
+          "oklch(95% 0.003 90)"
+        ]
+      },
+      "bm-palha": {
+        "role": "neutral",
+        "displayName": "Palha",
+        "canonical": "oklch(91.9% 0.044 87)",
+        "tonalRamp": [
+          "oklch(15% 0.026 87)",
+          "oklch(26% 0.039 87)",
+          "oklch(37% 0.044 87)",
+          "oklch(48% 0.044 87)",
+          "oklch(60% 0.044 87)",
+          "oklch(72% 0.040 87)",
+          "oklch(84% 0.027 87)",
+          "oklch(95% 0.010 87)"
+        ]
+      },
+      "bm-caramelo": {
+        "role": "neutral",
+        "displayName": "Caramelo",
+        "canonical": "oklch(43.8% 0.064 63)",
+        "tonalRamp": [
+          "oklch(15% 0.037 63)",
+          "oklch(26% 0.056 63)",
+          "oklch(37% 0.064 63)",
+          "oklch(48% 0.064 63)",
+          "oklch(60% 0.064 63)",
+          "oklch(72% 0.059 63)",
+          "oklch(84% 0.039 63)",
+          "oklch(95% 0.014 63)"
+        ]
+      },
+      "bm-creme": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "oklch(92.8% 0.042 87)",
+        "tonalRamp": [
+          "oklch(15% 0.025 87)",
+          "oklch(26% 0.037 87)",
+          "oklch(37% 0.042 87)",
+          "oklch(48% 0.042 87)",
+          "oklch(60% 0.042 87)",
+          "oklch(72% 0.039 87)",
+          "oklch(84% 0.026 87)",
+          "oklch(95% 0.009 87)"
+        ]
+      },
+      "bm-menta": {
+        "role": "status",
+        "displayName": "Menta",
+        "canonical": "oklch(47.7% 0.078 181)",
+        "tonalRamp": [
+          "oklch(15% 0.046 181)",
+          "oklch(26% 0.069 181)",
+          "oklch(37% 0.078 181)",
+          "oklch(48% 0.078 181)",
+          "oklch(60% 0.078 181)",
+          "oklch(72% 0.072 181)",
+          "oklch(84% 0.048 181)",
+          "oklch(95% 0.017 181)"
+        ]
+      },
+      "bm-menta-claro": {
+        "role": "status",
+        "displayName": "Menta-claro",
+        "canonical": "oklch(93.6% 0.026 179)",
+        "tonalRamp": [
+          "oklch(15% 0.016 179)",
+          "oklch(26% 0.023 179)",
+          "oklch(37% 0.026 179)",
+          "oklch(48% 0.026 179)",
+          "oklch(60% 0.026 179)",
+          "oklch(72% 0.025 179)",
+          "oklch(84% 0.016 179)",
+          "oklch(95% 0.006 179)"
+        ]
+      },
+      "bm-vinho": {
+        "role": "status",
+        "displayName": "Vinho",
+        "canonical": "oklch(41.5% 0.153 21)",
+        "tonalRamp": [
+          "oklch(15% 0.090 21)",
+          "oklch(26% 0.135 21)",
+          "oklch(37% 0.153 21)",
+          "oklch(48% 0.153 21)",
+          "oklch(60% 0.153 21)",
+          "oklch(72% 0.142 21)",
+          "oklch(84% 0.094 21)",
+          "oklch(95% 0.033 21)"
+        ]
+      },
+      "bm-rosa-claro": {
+        "role": "status",
+        "displayName": "Rosa-claro",
+        "canonical": "oklch(93.5% 0.030 13)",
+        "tonalRamp": [
+          "oklch(15% 0.017 13)",
+          "oklch(26% 0.026 13)",
+          "oklch(37% 0.030 13)",
+          "oklch(48% 0.030 13)",
+          "oklch(60% 0.030 13)",
+          "oklch(72% 0.028 13)",
+          "oklch(84% 0.018 13)",
+          "oklch(95% 0.007 13)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "letreiro": {
+        "displayName": "Letreiro",
+        "purpose": "A promessa de cada tela, no quadro (4.25rem no computador)."
+      },
+      "letreiro-medio": {
+        "displayName": "Letreiro médio",
+        "purpose": "A promessa entre 1024 e 1279px e o título do combo recomendado."
+      },
+      "letreiro-celular": {
+        "displayName": "Letreiro no celular",
+        "purpose": "A mesma promessa em 2.25rem."
+      },
+      "titulo": {
+        "displayName": "Título",
+        "purpose": "Títulos de papel e de combo."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "CineMatch na placa pendurada."
+      },
+      "botao": {
+        "displayName": "Botão",
+        "purpose": "Botão principal e selo de match."
+      },
+      "corpo": {
+        "displayName": "Corpo",
+        "purpose": "Texto corrido e campos."
+      },
+      "corpo-grande": {
+        "displayName": "Corpo grande",
+        "purpose": "Texto de apoio do quadro a partir de 640px."
+      },
+      "rotulo": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de campo."
+      },
+      "dica": {
+        "displayName": "Dica",
+        "purpose": "Ajudas em caramelo."
+      },
+      "etiqueta": {
+        "displayName": "Etiqueta",
+        "purpose": "EXEMPLO e O MAIS PEDIDO."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flutuante",
+        "value": "0 18px 36px -16px rgba(43,27,23,.6)",
+        "purpose": "Menu da conta aberto."
+      },
+      {
+        "name": "levantar",
+        "value": "0 16px 30px -16px rgba(43,27,23,.6)",
+        "purpose": "Combo no hover, junto com translateY(-4px)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "chuva-de-pipoca",
+        "value": "um requestAnimationFrame; camadas de 16/22/30px caindo a 9/16/26px por segundo, +12/28/45% da rolagem",
+        "purpose": "Movimento ambiente atrás do conteúdo; parado com prefers-reduced-motion e pausado com a aba oculta."
+      },
+      {
+        "name": "bm-encher",
+        "value": "scaleY 0→1 a partir da borda do balde, .9s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "O monte de pipoca enche até o match ao aparecer."
+      },
+      {
+        "name": "bm-estourar",
+        "value": "scale .55→1.15→1, .9s cubic-bezier(.3,1.6,.5,1), alternado, defasado em .18s",
+        "purpose": "Espera com nome (Estourando…), no lugar do spinner."
+      },
+      {
+        "name": "subir",
+        "value": "translateY(12px) + opacidade, .4s ease-out, escalonado em 80ms",
+        "purpose": "Entrada dos combos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "botao-principal",
+      "description": "A única ação principal da tela, em cereja com letra de cartaz.",
+      "html": "<button class=\"ds-botao\">Criar minha conta</button>",
+      "css": ".ds-botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 28px;border:0;border-radius:9999px;background:#d7263d;color:#fff8ec;font-family:'Bowlby One','Arial Black',sans-serif;font-size:1.25rem;cursor:pointer;transition:background-color .15s,transform .1s}.ds-botao:hover{background:#b01e33}.ds-botao:active{transform:translateY(1px)}.ds-botao:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}.ds-botao:disabled{opacity:.6;cursor:not-allowed}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "botao-secundario",
+      "description": "Ações de apoio: Google, combos não recomendados, voltar às recomendações.",
+      "html": "<button class=\"ds-botao-sec\">Pedir este combo <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-botao-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border:2px solid #2b1b17;border-radius:9999px;background:#fff8ec;color:#2b1b17;font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:background-color .15s}.ds-botao-sec:hover{background:#f1e3c4}.ds-botao-sec:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Interior branco, borda chocolate, foco cereja-escuro com anel.",
+      "html": "<label class=\"ds-campo-wrap\"><span class=\"ds-rotulo\">Email</span><input class=\"ds-campo\" type=\"email\"></label>",
+      "css": ".ds-campo-wrap{display:block;max-width:340px;font-family:Figtree,system-ui,sans-serif}.ds-rotulo{display:block;margin-bottom:6px;font-size:.875rem;font-weight:700;color:#2b1b17}.ds-campo{box-sizing:border-box;width:100%;height:48px;padding:0 16px;border:2px solid #2b1b17;border-radius:12px;background:#fff;color:#2b1b17;caret-color:#b01e33;font:400 1rem/1.5 Figtree,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}.ds-campo:focus{border-color:#b01e33;box-shadow:0 0 0 4px rgba(215,38,61,.25)}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Abas Criar conta | Entrar",
+      "kind": "chip",
+      "refersTo": "abas-trilho",
+      "description": "Trilho palha com a aba ativa em pílula cereja.",
+      "html": "<div class=\"ds-abas\" role=\"group\" aria-label=\"Escolha como continuar\"><button class=\"ds-aba\" aria-pressed=\"true\">Criar conta</button><button class=\"ds-aba\" aria-pressed=\"false\">Entrar</button></div>",
+      "css": ".ds-abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:340px;padding:4px;border-radius:9999px;background:#f1e3c4;font-family:Figtree,system-ui,sans-serif}.ds-aba{height:44px;border:0;border-radius:9999px;background:transparent;color:#2b1b17;font:800 1rem Figtree,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-aba:hover{background:rgba(255,248,236,.7)}.ds-aba[aria-pressed=\"true\"]{background:#d7263d;color:#fff8ec}.ds-aba:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Navegação em pílulas",
+      "kind": "nav",
+      "refersTo": "pilula-navegacao",
+      "description": "Links do cabeçalho quando logado; a ativa vira chocolate.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a class=\"ds-nav-item\" href=\"#\">Recomendações</a><a class=\"ds-nav-item ds-ativo\" href=\"#\" aria-current=\"page\">Novo perfil</a></nav>",
+      "css": ".ds-nav{display:flex;gap:8px;font-family:Figtree,system-ui,sans-serif}.ds-nav-item{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:2px solid #2b1b17;border-radius:9999px;background:#fff8ec;color:#2b1b17;font-size:.875rem;font-weight:700;text-decoration:none;transition:background-color .15s}.ds-nav-item:hover{background:#f1e3c4}.ds-ativo,.ds-ativo:hover{background:#2b1b17;color:#ffd23f}.ds-nav-item:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Senha de pedido",
+      "kind": "card",
+      "refersTo": "papel",
+      "description": "Assinatura: a recomendação como senha do balcão, com match em número e palavra e canhoto numerado.",
+      "html": "<div class=\"ds-senha\"><span class=\"ds-tag\">EXEMPLO</span><div class=\"ds-senha-corpo\"><p class=\"ds-senha-titulo\">Dark</p><p class=\"ds-senha-match\"><span class=\"ds-selo\">92%</span><span>combina muito</span></p><p class=\"ds-senha-motivo\">Porque você amou <strong>Stranger Things</strong>.</p><p class=\"ds-senha-netflix\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg> Na Netflix Brasil</p></div><p class=\"ds-canhoto\">Senha Nº 07</p></div>",
+      "css": ".ds-senha{position:relative;max-width:320px;margin-top:14px;border:3px solid #2b1b17;border-radius:16px;background:#fff8ec;color:#2b1b17;transform:rotate(3deg);font-family:Figtree,system-ui,sans-serif}.ds-tag{position:absolute;top:-14px;right:16px;padding:4px 10px;border-radius:6px;background:#2b1b17;color:#ffd23f;font-size:.75rem;font-weight:800;letter-spacing:.05em}.ds-senha-corpo{padding:22px 22px 18px}.ds-senha-titulo{margin:0;font-family:'Bowlby One','Arial Black',sans-serif;font-size:2.5rem;line-height:1}.ds-senha-match{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:12px 0 0;font-weight:800}.ds-selo{padding:2px 12px;border:2px solid #2b1b17;border-radius:9999px;background:#ffd23f;font-family:'Bowlby One','Arial Black',sans-serif;font-size:1.25rem}.ds-senha-motivo{margin:12px 0 0;font-size:.875rem;color:#6b4a2b}.ds-senha-motivo strong{color:#2b1b17}.ds-senha-netflix{display:flex;align-items:center;gap:4px;margin:4px 0 0;font-size:.875rem;font-weight:700;color:#1a6b5f}.ds-canhoto{margin:0;padding:10px 22px;border-top:3px dashed rgba(43,27,23,.4);font-family:'Bowlby One','Arial Black',sans-serif;font-size:.875rem;color:#b01e33}"
+    },
+    {
+      "name": "Quadro de cardápio",
+      "kind": "custom",
+      "refersTo": "quadro",
+      "description": "A promessa de cada tela em letreiro sobre chocolate.",
+      "html": "<section class=\"ds-quadro\"><h1>O que assistir hoje, de verdade.</h1><p>Filmes e séries que estão <strong>na sua Netflix</strong>, escolhidos pelo seu gosto real.</p></section>",
+      "css": ".ds-quadro{max-width:560px;padding:28px 32px;border-radius:16px;background:#2b1b17;color:#fff8ec;font-family:Figtree,system-ui,sans-serif}.ds-quadro h1{margin:0;font-family:'Bowlby One','Arial Black',sans-serif;font-size:2.5rem;line-height:1.02;font-weight:400;text-wrap:balance}.ds-quadro p{margin:12px 0 0;font-size:1.125rem;color:#f3e6c8}.ds-quadro strong{color:#ffd23f}"
+    },
+    {
+      "name": "Mensagens",
+      "kind": "custom",
+      "refersTo": "mensagem-erro",
+      "description": "Erro, sucesso e aviso abaixo dos campos.",
+      "html": "<div class=\"ds-msgs\"><p class=\"ds-msg ds-erro\" role=\"alert\">Email ou senha incorretos.</p><p class=\"ds-msg ds-ok\" role=\"status\">Conta criada! Confira seu email.</p><p class=\"ds-msg ds-info\" role=\"status\">Este email já tem conta. Digite sua senha para entrar.</p></div>",
+      "css": ".ds-msgs{display:grid;gap:10px;max-width:360px;font-family:Figtree,system-ui,sans-serif}.ds-msg{margin:0;padding:12px 16px;border-radius:12px;font-size:.875rem;font-weight:600}.ds-erro{background:#fde2e4;color:#8c1424;border:2px solid rgba(140,20,36,.3)}.ds-ok{background:#d8f0ea;color:#1a6b5f}.ds-info{background:#f1e3c4;color:#2b1b17}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Bomboniere",
+    "overview": "O CineMatch é o balcão de pipoca e doces do cinema. O chão da página é amarelo manteiga, um toldo listrado cereja e branco abre toda tela, e a marca fica pendurada embaixo dele como uma placa chocolate. As promessas aparecem num quadro de cardápio chocolate em letras grossas. Formulários, recomendações e combos são papéis branco-balde com contorno chocolate, como senhas e saquinhos do balcão. Cada recomendação é um pedido: chega numa senha numerada, com o match dito em número e em palavras, e um balde que enche até o ponto do seu gosto.\n\nO clima é claro, quente e brincalhão sem ficar infantil. A brincadeira mora em poucos objetos (o toldo, o balde, a senha, as pipocas caindo), e todo o resto é leitura limpa em Figtree sobre papel. A página é pensada primeiro para o celular, porque o CineMatch vai virar app: no celular tudo vem numa coluna, com o pedido ao alcance do polegar; no computador, o quadro ocupa a largura toda e o balcão divide pedido e vitrine.\n\nO movimento é um momento só, com autoria: pipocas caem atrás do conteúdo, em três camadas de profundidade, e caem mais quando a pessoa rola; o balde enche quando aparece; a espera mostra a pipoca estourando no lugar de um spinner. O texto da frente nunca se mexe enquanto é lido, e tudo para quando o sistema pede menos movimento.",
+    "keyCharacteristics": [
+      "Chão manteiga em página inteira; nada de fundo branco ou creme.",
+      "Listras cereja e balde só no toldo e no balde.",
+      "Quadro de cardápio chocolate para as promessas; papéis balde com contorno chocolate de 3px para todo o resto.",
+      "Bowlby One para letreiros, títulos, preços e o botão principal; Figtree para ler.",
+      "Profundidade por contorno, não por sombra.",
+      "Ícones em SVG de traço arredondado, nunca emoji.",
+      "Movimento ambiente num relógio só, atrás do conteúdo, desligável."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Chão Manteiga",
+        "body": "Toda tela nasce sobre manteiga. Papéis balde e o quadro chocolate pousam sobre ela; nenhuma tela troca o chão por branco, creme ou escuro.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra das Listras no Lugar",
+        "body": "Listras cereja e balde existem em dois objetos: o toldo e o balde. Botões, cards e fundos nunca são listrados.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Cereja Pequena",
+        "body": "Abaixo de 24px a cereja vira cereja-escuro. A cereja comum fica para preenchimentos com texto balde e para letreiros grandes (3,4:1 sobre manteiga só serve para texto grande).",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Letreiro",
+        "body": "Bowlby One é para letreiros, títulos, preços, números de pedido e o botão principal. Parágrafos, rótulos de campo, abas e botões secundários são sempre Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Rótulo Ausente",
+        "body": "Nenhum rótulo pequeno fica acima de um título para anunciá-lo. Números de pedido vão no canhoto da senha, no pé.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Contorno Chocolate",
+        "body": "Separação é borda de 3px chocolate. Um papel nunca combina borda fina com sombra larga em repouso.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do abrir toda tela com o toldo, a placa da marca e a promessa no quadro chocolate.",
+      "Do colocar o conteúdo em papéis balde com borda chocolate de 3px e cantos de 16px.",
+      "Do usar a cereja para a única ação principal da tela e o cereja-escuro para texto pequeno.",
+      "Do dizer o match em número e em palavras, com o balde mostrando o que falta.",
+      "Do desenhar ícones em SVG de traço arredondado de 2,5px na cor do texto.",
+      "Do montar a versão de celular como uma composição própria, com a ação principal na metade de baixo.",
+      "Do manter o movimento ambiente atrás do conteúdo, num relógio só, e desligá-lo com `prefers-reduced-motion`.",
+      "Do marcar toda recomendação ilustrativa com a etiqueta \"EXEMPLO\"."
+    ],
+    "donts": [
+      "Don't trocar o chão manteiga por branco, creme ou fundo escuro.",
+      "Don't usar listras fora do toldo e do balde.",
+      "Don't usar emoji ou símbolos de texto como ícone.",
+      "Don't pôr um rótulo pequeno acima de um título para anunciá-lo.",
+      "Don't usar Bowlby One em parágrafos, rótulos de campo ou botões secundários.",
+      "Don't usar cereja comum em texto menor que 24px.",
+      "Don't pôr sombra em papéis em repouso nem sombra dura deslocada.",
+      "Don't remover a atribuição TMDB / JustWatch / Trakt do rodapé."
+    ]
+  }
+}

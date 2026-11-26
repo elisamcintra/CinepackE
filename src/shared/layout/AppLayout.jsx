@@ -21,7 +21,7 @@ export default function AppLayout({ title = 'Hub', homePath = '/', footer = null
                 <NavLink
                   key={l.to}
                   to={l.to}
-                  className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm transition ${isActive ? 'text-cine-text' : 'text-cine-muted hover:text-cine-text'}`}
+                  className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm transition pointer-coarse:py-3 ${isActive ? 'text-cine-text' : 'text-cine-muted hover:text-cine-text'}`}
                 >
                   {l.texto}
                 </NavLink>
@@ -68,7 +68,7 @@ function MenuUsuario({ user, sair, links }) {
         onClick={() => setAberto((a) => !a)}
         aria-expanded={aberto}
         aria-label="Menu da conta"
-        className="grid h-9 w-9 place-items-center rounded-full bg-cine-surface-2 font-semibold text-cine-accent ring-1 ring-cine-border hover:ring-cine-muted"
+        className="grid h-9 w-9 place-items-center rounded-full pointer-coarse:h-11 pointer-coarse:w-11 bg-cine-surface-2 font-semibold text-cine-accent ring-1 ring-cine-border hover:ring-cine-muted"
       >
         {inicial}
       </button>
