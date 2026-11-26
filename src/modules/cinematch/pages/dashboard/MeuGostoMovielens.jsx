@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '../../../../shared/ui/Toast.jsx';
+import { IconeAviso, IconeProibido } from '../../components/bomboniere/Icones.jsx';
 import { cmApi } from '../../lib/api.js';
 
 const FONTE = {
@@ -9,10 +10,10 @@ const FONTE = {
   historico_2: () => 'visto 2+ vezes',
 };
 const NOTAS = [
-  { nota: 5, emoji: '❤️', texto: 'Amei' },
-  { nota: 4, emoji: '👍', texto: 'Gostei' },
-  { nota: 3, emoji: '😐', texto: 'Ok' },
-  { nota: 1, emoji: '👎', texto: 'Não gostei' },
+  { nota: 5, texto: 'Amei' },
+  { nota: 4, texto: 'Gostei' },
+  { nota: 3, texto: 'Ok' },
+  { nota: 1, texto: 'Não gostei' },
 ];
 const num = (v) => (v > 0 ? '+' : '') + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -52,7 +53,7 @@ export function BaseMovielens() {
   return (
     <div className="cartao space-y-4 p-5">
       <div>
-        <h2 className="text-sm font-semibold">🎬 Sua base no MovieLens</h2>
+        <h2 className="font-display text-xl">Sua base no MovieLens</h2>
         <p className="mt-1 text-xs text-cine-muted">
           Todos os seus filmes que existem na base do MovieLens entram no cálculo, cada um com um peso: <strong>peso = sinal × recência</strong>.
           Sinal: nota 5★ = +1, 4★ = +0,5, 3★ = 0, 2★ = −0,5, 1★ = −1; "Não me interessa" = −0,6; só visto 1 vez = +0,4; 2+ vezes = +0,8.
@@ -63,7 +64,11 @@ export function BaseMovielens() {
         <strong>{base.disponiveis}</strong> filmes na base (mínimo {base.minimo})
         {base.alfa < 1 && <span className="text-cine-muted"> · peso do MovieLens reduzido para {Math.round(base.alfa * 100)}%</span>}
       </p>
-      {base.aviso && <p className="rounded-xl bg-cine-accent/10 px-3 py-2 text-sm text-cine-accent-strong">⚠️ {base.aviso}</p>}
+      {base.aviso && (
+        <p className="flex items-start gap-2 rounded-xl bg-cine-accent/10 px-3 py-2.5 text-sm font-semibold text-cine-accent-strong">
+          <IconeAviso tamanho={18} className="mt-px" /> {base.aviso}
+        </p>
+      )}
       {semNota > 0 && (
         <p className="text-xs text-cine-muted">
           {semNota} {semNota === 1 ? 'filme ainda não tem' : 'filmes ainda não têm'} nota sua. Dar nota muda o peso de +0,4 (só "visto") para o que você
@@ -84,7 +89,7 @@ export function BaseMovielens() {
               <span className="flex gap-1">
                 {NOTAS.map((n) => (
                   <button key={n.nota} className="chip" disabled={salvando === x.tmdb_id} onClick={() => avaliar(x, n.nota)} title={n.texto}>
-                    {n.emoji}
+                    {n.texto}
                   </button>
                 ))}
               </span>
@@ -141,13 +146,13 @@ export function TemasBloqueados() {
   return (
     <div className="cartao space-y-3 p-5">
       <div>
-        <h2 className="text-sm font-semibold">🚫 Temas que eu não quero ver</h2>
+        <h2 className="font-display text-xl">Temas que eu não quero ver</h2>
         <p className="mt-1 text-xs text-cine-muted">Títulos com estes temas nunca entram nas recomendações (a IA também é avisada).</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {dados.temas.map((t) => (
-          <button key={t.id} className={`chip ${escolhidos.has(t.id) ? 'chip-negativo' : ''}`} onClick={() => alternar(t.id)}>
-            {escolhidos.has(t.id) ? '🚫 ' : ''}
+          <button key={t.id} aria-pressed={escolhidos.has(t.id)} className={`chip ${escolhidos.has(t.id) ? 'chip-negativo' : ''}`} onClick={() => alternar(t.id)}>
+            {escolhidos.has(t.id) && <IconeProibido tamanho={16} />}
             {t.nome}
           </button>
         ))}

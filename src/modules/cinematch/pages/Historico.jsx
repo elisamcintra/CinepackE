@@ -181,7 +181,7 @@ function Tutorial({ onArquivo, erro }) {
         {PASSOS.map((p, i) => (
           <li key={p.titulo} className="cartao grid gap-4 p-5 sm:grid-cols-[1fr_220px] sm:items-center">
             <div className="flex gap-4">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-black">{i + 1}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-bm-balde">{i + 1}</span>
               <div>
                 <h2 className="font-semibold">{p.titulo}</h2>
                 <p className="mt-1 text-sm text-cine-muted">{p.texto}</p>
@@ -197,11 +197,11 @@ function Tutorial({ onArquivo, erro }) {
         ))}
         <li className="cartao p-5">
           <div className="mb-4 flex gap-4">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-black">5</span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-bm-balde">5</span>
             <h2 className="self-center font-semibold">Arraste o arquivo para cá</h2>
           </div>
           <Dropzone onArquivo={onArquivo} />
-          {erro && <p className="mt-3 rounded-lg bg-cine-danger/10 px-3 py-2 text-sm text-red-300">{erro}</p>}
+          {erro && <p className="mt-3 rounded-lg bg-cine-danger/10 px-3 py-2 text-sm font-semibold text-cine-danger">{erro}</p>}
           <p className="mt-3 text-xs text-cine-muted">
             🔒 O arquivo é lido pelo app só para identificar os títulos. Não pedimos sua senha da Netflix.
           </p>
@@ -464,7 +464,7 @@ function AvaliacaoRapida({ linhas, onConcluir }) {
               <div className="relative">
                 <Poster path={m.poster_path} titulo={m.titulo} tamanho="w342" />
                 {typeof atual === 'number' && (
-                  <span className="absolute right-2 top-2 rounded-full bg-black/80 px-2 py-1 text-lg">{OPCOES_NOTA.find((o) => o.nota === atual)?.emoji}</span>
+                  <span className="absolute right-2 top-2 rounded-full border-2 border-cine-text bg-cine-surface px-2 py-1 text-lg">{OPCOES_NOTA.find((o) => o.nota === atual)?.emoji}</span>
                 )}
               </div>
               <div className="p-3">

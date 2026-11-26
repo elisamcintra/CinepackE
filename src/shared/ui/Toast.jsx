@@ -19,10 +19,8 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-[subir_.2s_ease-out] rounded-xl border px-4 py-3 text-sm shadow-xl ${
-              t.tipo === 'erro'
-                ? 'border-cine-danger/50 bg-[#2a1215] text-red-200'
-                : 'border-cine-border bg-cine-surface-2 text-cine-text'
+            className={`animate-[subir_.2s_ease-out] rounded-xl border-[3px] px-4 py-3 text-sm font-semibold shadow-[0_18px_36px_-16px_rgba(43,27,23,.6)] ${
+              t.tipo === 'erro' ? 'border-cine-danger bg-bm-rosa-claro text-cine-danger' : 'border-cine-text bg-cine-surface text-cine-text'
             }`}
           >
             {t.texto}

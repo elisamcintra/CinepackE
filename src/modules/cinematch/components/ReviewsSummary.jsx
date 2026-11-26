@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cmApi } from '../lib/api.js';
+import { IconeLinkExterno, IconeSetaBaixo } from './bomboniere/Icones.jsx';
 
 // "O que o público diz": resumo das resenhas REAIS do TMDB (nunca inventadas).
 // Carrega só quando for aberto, para economizar chamadas à IA.
@@ -17,24 +18,24 @@ export default function ReviewsSummary({ tipo, id, abertoInicial = false }) {
   }, [aberto, tipo, id, estado.dados, estado.carregando]);
 
   return (
-    <div className="rounded-xl border border-cine-border/70" onClick={(e) => e.stopPropagation()}>
+    <div className="rounded-xl border-2 border-cine-border" onClick={(e) => e.stopPropagation()}>
       <button
         onClick={() => setAberto((a) => !a)}
         aria-expanded={aberto}
-        className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium"
+        className="flex min-h-11 w-full items-center justify-between px-3.5 py-2 text-left text-sm font-bold"
       >
-        <span>💬 O que o público diz</span>
-        <span className={`text-cine-muted transition ${aberto ? 'rotate-180' : ''}`}>⌄</span>
+        <span>O que o público diz</span>
+        <IconeSetaBaixo tamanho={16} className={`text-cine-muted transition ${aberto ? 'rotate-180' : ''}`} />
       </button>
       {aberto && (
-        <div className="border-t border-cine-border/70 px-3.5 py-3 text-sm">
+        <div className="border-t-2 border-cine-border px-3.5 py-3 text-sm">
           {estado.carregando && (
             <div className="space-y-2">
               <div className="skeleton h-3 w-full" />
               <div className="skeleton h-3 w-4/5" />
             </div>
           )}
-          {estado.erro && <p className="text-red-300">{estado.erro}</p>}
+          {estado.erro && <p className="font-semibold text-cine-danger">{estado.erro}</p>}
           {estado.dados && <Conteudo dados={estado.dados} />}
         </div>
       )}
@@ -52,7 +53,7 @@ function Conteudo({ dados }) {
         <>
           <p className="text-xs text-cine-muted">Trechos das resenhas originais (em inglês, na maioria):</p>
           {dados.trechos.map((t, i) => (
-            <blockquote key={i} className="border-l-2 border-cine-border pl-3 text-cine-text/80">
+            <blockquote key={i} className="text-cine-text/85">
               “{t.texto}”
               <footer className="mt-1 text-xs text-cine-muted">
                 {t.autor}
@@ -62,8 +63,13 @@ function Conteudo({ dados }) {
           ))}
         </>
       )}
-      <a href={dados.link} target="_blank" rel="noreferrer" className="inline-block text-xs text-cine-accent hover:underline">
-        Ler as {dados.total} resenha{dados.total > 1 ? 's' : ''} originais no TMDB ↗
+      <a
+        href={dados.link}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-1 text-sm font-bold text-cine-accent underline decoration-2 underline-offset-4 hover:text-cine-text"
+      >
+        Ler as {dados.total} resenha{dados.total > 1 ? 's' : ''} originais no TMDB <IconeLinkExterno tamanho={14} />
       </a>
     </div>
   );

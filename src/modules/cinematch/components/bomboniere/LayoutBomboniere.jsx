@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../../../../shared/auth/AuthProvider.jsx';
 import AttributionFooter from '../AttributionFooter.jsx';
 import ChuvaDePipoca from './ChuvaDePipoca.jsx';
@@ -10,33 +10,19 @@ const LINKS = [
   { to: '/cinematch/inicio', texto: 'Novo perfil' },
 ];
 
-// Layout das telas de entrada no mundo Bomboniere (Login, Escolha, Nova senha):
-// toldo listrado no topo, marca pendurada como placa, chão manteiga, pipocas caindo atrás
-// do conteúdo e o rodapé de atribuição numa faixa chocolate.
+// Telas de entrada: as únicas com a chuva de pipoca. No painel (uma tela de uso, com listas longas)
+// a assinatura é o balde de match em cada recomendação, e nada se mexe atrás do que a pessoa está lendo.
+const ROTAS_COM_CHUVA = /^\/cinematch\/(login|inicio|nova-senha)\/?$/;
+
+// Layout do CineMatch no mundo Bomboniere: toldo listrado no topo, marca pendurada como placa,
+// chão manteiga e o rodapé de atribuição numa faixa chocolate.
 export default function LayoutBomboniere() {
   const { user, sair } = useAuth() || {};
-
-  // O resto do app ainda é escuro: enquanto estas telas estão abertas, a página toda fica clara
-  // (barra de rolagem, campos nativos) e a barra do navegador do celular fica cereja.
-  useEffect(() => {
-    const raiz = document.documentElement;
-    const esquemaAntes = raiz.style.colorScheme;
-    const rolagemAntes = raiz.style.scrollbarColor;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const corAntes = meta?.getAttribute('content');
-    raiz.style.colorScheme = 'light';
-    raiz.style.scrollbarColor = '#2b1b17 #ffd23f'; // barra chocolate sobre trilho manteiga
-    meta?.setAttribute('content', '#d7263d');
-    return () => {
-      raiz.style.colorScheme = esquemaAntes;
-      raiz.style.scrollbarColor = rolagemAntes;
-      if (meta && corAntes) meta.setAttribute('content', corAntes);
-    };
-  }, []);
+  const { pathname } = useLocation();
 
   return (
     <div className="bm relative flex min-h-dvh flex-col overflow-x-clip">
-      <ChuvaDePipoca />
+      {ROTAS_COM_CHUVA.test(pathname) && <ChuvaDePipoca />}
 
       <header className="relative z-20">
         {/* Toldo listrado da bomboniere */}

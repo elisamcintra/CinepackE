@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { cmApi } from '../lib/api.js';
 import { posterUrl } from '../lib/format.js';
+import { IconeLupa } from './bomboniere/Icones.jsx';
 
 // Campo de busca com autocompletar pelo TMDB (com pôster).
 // Usado na pergunta 10 do quiz e para corrigir títulos não identificados na importação.
@@ -72,7 +73,7 @@ export default function TitleSearch({ onEscolher, placeholder = 'Digite o nome d
   return (
     <div ref={caixa} className="relative">
       <div className="relative">
-        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-cine-muted" aria-hidden>🔍</span>
+        <IconeLupa tamanho={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-cine-muted" />
         <input
           className="campo pl-10"
           value={q}
@@ -88,7 +89,7 @@ export default function TitleSearch({ onEscolher, placeholder = 'Digite o nome d
         />
         {carregando && <span className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin rounded-full border-2 border-cine-border border-t-cine-accent" />}
       </div>
-      {erro && <p className="mt-1 text-xs text-red-300">{erro}</p>}
+      {erro && <p className="mt-1 text-sm font-semibold text-cine-danger">{erro}</p>}
 
       {aberto && q.trim().length >= 2 && (
         <ul id={listaId} role="listbox" className="absolute z-30 mt-1 max-h-80 w-full overflow-y-auto rounded-xl border border-cine-border bg-cine-surface-2 py-1 shadow-2xl">

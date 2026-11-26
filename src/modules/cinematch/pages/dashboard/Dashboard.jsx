@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { NavLink, Navigate, useParams } from 'react-router';
 import TitleDetailsModal from '../../components/TitleDetailsModal.jsx';
+import { IconeCheck, IconeCoracao, IconeLupa, IconeMarcador } from '../../components/bomboniere/Icones.jsx';
+import Pipoca from '../../components/bomboniere/Pipoca.jsx';
 import { useMarcarTitulo } from '../../lib/useMarcarTitulo.js';
 import { DashboardContext } from './DashboardContext.js';
 import MeuGosto from './MeuGosto.jsx';
@@ -9,11 +11,11 @@ import ParaVoce from './ParaVoce.jsx';
 import Pesquisar from './Pesquisar.jsx';
 
 const ABAS = [
-  { id: 'para-voce', icone: '🎬', nome: 'Para você', Componente: ParaVoce },
-  { id: 'pesquisar', icone: '🔍', nome: 'Pesquisar', Componente: Pesquisar },
-  { id: 'quero-ver', icone: '🔖', nome: 'Quero ver', Componente: () => <MinhaLista status="quero_ver" /> },
-  { id: 'ja-vi', icone: '✅', nome: 'Já vi', Componente: () => <MinhaLista status="ja_vi" /> },
-  { id: 'meu-gosto', icone: '🧬', nome: 'Meu gosto', Componente: MeuGosto },
+  { id: 'para-voce', icone: <Pipoca tamanho={20} />, nome: 'Para você', Componente: ParaVoce },
+  { id: 'pesquisar', icone: <IconeLupa />, nome: 'Pesquisar', Componente: Pesquisar },
+  { id: 'quero-ver', icone: <IconeMarcador />, nome: 'Quero ver', Componente: () => <MinhaLista status="quero_ver" /> },
+  { id: 'ja-vi', icone: <IconeCheck />, nome: 'Já vi', Componente: () => <MinhaLista status="ja_vi" /> },
+  { id: 'meu-gosto', icone: <IconeCoracao />, nome: 'Meu gosto', Componente: MeuGosto },
 ];
 
 export default function Dashboard() {
@@ -45,20 +47,25 @@ export default function Dashboard() {
 
   return (
     <DashboardContext.Provider value={contexto}>
-      <div className="md:grid md:grid-cols-[200px_1fr] md:gap-8">
-        {/* Menu: lateral no computador, abas roláveis no celular */}
-        <nav aria-label="Seções" className="sem-scrollbar sticky top-14 z-10 -mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-cine-border/60 bg-cine-bg/90 px-4 py-2 backdrop-blur md:top-20 md:mx-0 md:mb-0 md:flex-col md:self-start md:border-0 md:bg-transparent md:p-0">
+      <div className="md:grid md:grid-cols-[210px_1fr] md:gap-8 lg:gap-10">
+        {/* Menu: coluna lateral no computador, faixa rolável presa no topo no celular */}
+        <nav
+          aria-label="Seções"
+          className="sem-scrollbar sticky top-0 z-20 -mx-4 mb-6 flex gap-2 overflow-x-auto border-b-[3px] border-cine-text bg-cine-bg/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:top-6 md:mx-0 md:mb-0 md:flex-col md:self-start md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none"
+        >
           {ABAS.map((a) => (
             <NavLink
               key={a.id}
               to={`/cinematch/app/${a.id}`}
               className={({ isActive }) =>
-                `flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                  isActive ? 'bg-cine-accent/15 text-cine-accent-strong' : 'text-cine-muted hover:bg-cine-surface-2 hover:text-cine-text'
+                `flex h-11 shrink-0 items-center gap-2 rounded-full border-2 border-cine-text px-4 text-sm font-bold transition ${
+                  isActive ? 'bg-cine-text text-bm-manteiga' : 'bg-cine-surface text-cine-text hover:bg-cine-surface-2'
                 }`
               }
             >
-              <span aria-hidden>{a.icone}</span>
+              <span aria-hidden="true" className="grid place-items-center">
+                {a.icone}
+              </span>
               {a.nome}
             </NavLink>
           ))}

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import Spinner from '../../../../shared/ui/Spinner.jsx';
 import { EmptyState, ErrorState } from '../../../../shared/ui/States.jsx';
 import { useToast } from '../../../../shared/ui/Toast.jsx';
 import BarList from '../../components/BarList.jsx';
+import BaldeMatch from '../../components/bomboniere/BaldeMatch.jsx';
+import CabecalhoPagina from '../../components/bomboniere/CabecalhoPagina.jsx';
+import Estourando from '../../components/bomboniere/Estourando.jsx';
+import { IconeRecarregar, IconeSeta } from '../../components/bomboniere/Icones.jsx';
 import Poster from '../../components/Poster.jsx';
 import { cmApi } from '../../lib/api.js';
 import { dataCurta } from '../../lib/format.js';
@@ -51,14 +54,14 @@ export default function MeuGosto() {
   if (estado.carregando) {
     return (
       <div className="grid h-60 place-items-center">
-        <Spinner />
+        <Estourando texto="Abrindo o seu perfil de gosto…" />
       </div>
     );
   }
   if (estado.erro) return <ErrorState mensagem={estado.erro} onTentar={carregar} />;
   if (!estado.linha) {
     return (
-      <EmptyState icone="🧬" titulo="Você ainda não tem um perfil de gosto" acao={<Link to="/cinematch/inicio" className="btn-primario">Criar meu perfil</Link>}>
+      <EmptyState icone={<BaldeMatch valor={0} decorativo className="w-20" />} titulo="Você ainda não tem um perfil de gosto" acao={<Link to="/cinematch/inicio" className="btn-primario">Criar meu perfil</Link>}>
         Faça o quiz ou importe seu histórico da Netflix.
       </EmptyState>
     );
@@ -69,28 +72,27 @@ export default function MeuGosto() {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-5xl tracking-wide">Meu gosto</h1>
-          <p className="text-sm text-cine-muted">
-            Fonte: {FONTES[estado.linha.fonte] || estado.linha.fonte} · atualizado em {dataCurta(estado.linha.atualizado_em)} ·{' '}
-            {p.gerado_por === 'ia' ? '✨ gerado por IA' : 'gerado por regras (sem IA)'}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/cinematch/quiz?refazer=1" className="btn-secundario text-sm">
-            🎯 Refazer quiz
-          </Link>
-          <Link to="/cinematch/historico" className="btn-secundario text-sm">
-            📜 Importar/atualizar histórico
-          </Link>
-          <button className="btn-secundario text-sm" onClick={recalcular} disabled={recalculando}>
-            {recalculando ? 'Recalculando…' : '🔄 Recalcular'}
-          </button>
-        </div>
-      </header>
+      <CabecalhoPagina
+        titulo="Meu gosto"
+        acoes={
+          <>
+            <Link to="/cinematch/quiz?refazer=1" className="btn-secundario text-sm">
+              Refazer quiz
+            </Link>
+            <Link to="/cinematch/historico" className="btn-secundario text-sm">
+              Importar/atualizar histórico
+            </Link>
+            <button className="btn-secundario text-sm" onClick={recalcular} disabled={recalculando}>
+              <IconeRecarregar tamanho={16} /> {recalculando ? 'Recalculando…' : 'Recalcular'}
+            </button>
+          </>
+        }
+      >
+        Fonte: {FONTES[estado.linha.fonte] || estado.linha.fonte} · atualizado em {dataCurta(estado.linha.atualizado_em)} ·{' '}
+        {p.gerado_por === 'ia' ? 'gerado por IA' : 'gerado por regras (sem IA)'}
+      </CabecalhoPagina>
 
-      <blockquote className="cartao border-l-4 border-l-cine-accent p-6 text-lg leading-relaxed">{p.resumo}</blockquote>
+      <blockquote className="cartao p-6 text-lg font-medium leading-relaxed sm:p-7">{p.resumo}</blockquote>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <BarList
@@ -127,8 +129,8 @@ export default function MeuGosto() {
       {p.assinatura_resumo && (
         <div className="cartao space-y-5 p-5">
           <div>
-            <h2 className="text-sm font-semibold">🧬 Seu DNA de cinema</h2>
-            <p className="mt-1 text-xs text-cine-muted">
+            <h2 className="font-display text-xl">Seu DNA de cinema</h2>
+            <p className="mt-1 text-sm text-cine-muted">
               O que se repete nos {p.assinatura?.amostras || ''} títulos que mais dizem sobre você. É isso que o CineMatch procura nos candidatos,
               além do gênero.
             </p>
@@ -150,14 +152,14 @@ export default function MeuGosto() {
 
       {!!p.titulos_ancora?.length && (
         <div className="cartao p-5">
-          <h2 className="mb-4 text-sm font-semibold">Suas referências (títulos-âncora)</h2>
-          <ul className="sem-scrollbar flex gap-4 overflow-x-auto">
+          <h2 className="mb-4 font-display text-xl">Suas referências (títulos-âncora)</h2>
+          <ul className="sem-scrollbar flex gap-4 overflow-x-auto pb-1">
             {p.titulos_ancora.map((a) => (
               <li key={`${a.tipo}:${a.tmdb_id}`} className="w-28 shrink-0">
-                <button onClick={() => abrirDetalhes(a)} className="block w-full overflow-hidden rounded-xl border border-cine-border" aria-label={`Ver ${a.titulo}`}>
+                <button onClick={() => abrirDetalhes(a)} className="block w-full overflow-hidden rounded-xl border-[3px] border-cine-text" aria-label={`Ver ${a.titulo}`}>
                   <Poster path={a.poster_path} titulo={a.titulo} tamanho="w185" />
                 </button>
-                <p className="mt-1 line-clamp-2 text-xs">{a.titulo}</p>
+                <p className="mt-1 line-clamp-2 text-xs font-bold">{a.titulo}</p>
               </li>
             ))}
           </ul>
@@ -165,8 +167,8 @@ export default function MeuGosto() {
       )}
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">O que você já assistiu</h2>
-        <p className="mb-4 text-sm text-cine-muted">
+        <h2 className="font-display text-2xl">O que você já assistiu</h2>
+        <p className="mb-4 mt-1 text-sm font-semibold text-cine-muted">
           {est.total_vistos || 0} títulos vistos · {est.total_avaliados || 0} avaliados no app
         </p>
         <div className="grid gap-4 lg:grid-cols-3">
@@ -185,8 +187,8 @@ function Mineracao({ dados, abrirDetalhes }) {
   return (
     <div className="cartao space-y-5 p-5">
       <div>
-        <h2 className="text-sm font-semibold">📊 Mineração de dados (MovieLens)</h2>
-        <p className="mt-1 text-xs text-cine-muted">
+        <h2 className="font-display text-xl">Mineração de dados (MovieLens)</h2>
+        <p className="mt-1 text-sm text-cine-muted">
           Padrões encontrados nas notas de ~200 mil pessoas da base pública MovieLens, a partir dos filmes que você curtiu.
         </p>
       </div>
@@ -197,7 +199,7 @@ function Mineracao({ dados, abrirDetalhes }) {
             {dados.regras.map((r) => (
               <li key={`${r.de.tmdb_id}-${r.para.tmdb_id}`} className="flex items-center gap-3 rounded-xl bg-cine-surface-2 p-3">
                 <MiniPoster filme={r.de} onClick={() => abrir(r.de)} />
-                <span className="text-cine-muted" aria-hidden="true">→</span>
+                <IconeSeta tamanho={16} className="text-cine-muted" />
                 <MiniPoster filme={r.para} onClick={() => abrir(r.para)} />
                 <div className="min-w-0 text-xs">
                   <p className="line-clamp-2">
@@ -250,7 +252,7 @@ function Mineracao({ dados, abrirDetalhes }) {
 
 function MiniPoster({ filme, onClick }) {
   return (
-    <button onClick={onClick} className="w-12 shrink-0 overflow-hidden rounded-lg border border-cine-border" aria-label={`Ver ${filme.titulo}`}>
+    <button onClick={onClick} className="w-12 shrink-0 overflow-hidden rounded-lg border-2 border-cine-text" aria-label={`Ver ${filme.titulo}`}>
       <Poster path={filme.poster_path} titulo={filme.titulo} tamanho="w92" />
     </button>
   );
@@ -259,7 +261,7 @@ function MiniPoster({ filme, onClick }) {
 function Grupo({ titulo, children }) {
   return (
     <div>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-cine-muted">{titulo}</h3>
+      <h3 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-cine-muted">{titulo}</h3>
       {children}
     </div>
   );
@@ -271,7 +273,10 @@ function Tags({ titulo, itens, destaque = false }) {
     <Grupo titulo={titulo}>
       <ul className="flex flex-wrap gap-1.5">
         {itens.map((t) => (
-          <li key={t} className={`rounded-full px-2.5 py-1 text-xs ${destaque ? 'border border-cine-accent/40 bg-cine-accent/10 text-cine-accent-strong' : 'bg-cine-surface-2'}`}>
+          <li
+            key={t}
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold ${destaque ? 'border-2 border-cine-accent/40 bg-cine-accent/10 font-bold text-cine-accent-strong' : 'bg-cine-surface-2'}`}
+          >
             {t}
           </li>
         ))}

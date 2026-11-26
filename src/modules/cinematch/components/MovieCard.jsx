@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { duracaoTexto } from '../lib/format.js';
 import { NotInterestedDialog, RateDialog } from './ActionDialogs.jsx';
+import BaldeMatch, { palavraMatch } from './bomboniere/BaldeMatch.jsx';
+import { IconeCheck, IconeFilme, IconeMarcador, IconeProibido } from './bomboniere/Icones.jsx';
 import { BotaoNetflix, NetflixBadge } from './NetflixBadge.jsx';
 import Poster from './Poster.jsx';
 import Ratings from './Ratings.jsx';
@@ -30,38 +32,41 @@ export default function MovieCard({ titulo: t, onMarcar, onDetalhes }) {
   ].filter(Boolean);
 
   return (
-    <article className={`cartao group flex flex-col overflow-hidden transition hover:border-cine-muted/60 sm:flex-row ${ocupado ? 'opacity-60' : ''}`}>
+    <article className={`cartao group flex flex-col overflow-hidden transition sm:flex-row ${ocupado ? 'opacity-60' : ''}`}>
       {/* Pôster */}
       <button
         onClick={() => onDetalhes?.(t)}
-        className="relative shrink-0 overflow-hidden sm:w-44 md:w-48"
+        className="relative shrink-0 overflow-hidden border-b-[3px] border-cine-text bg-cine-surface-2 sm:flex sm:w-44 sm:border-b-0 sm:border-r-[3px] md:w-52"
         aria-label={`Ver detalhes de ${t.titulo}`}
       >
-        <Poster path={t.poster_path} titulo={t.titulo} className="transition duration-300 group-hover:scale-[1.03] max-sm:aspect-[16/10] max-sm:object-[center_20%]" />
+        {/* No computador o pôster ocupa a altura toda do card (sem sobras de papel em cima e embaixo) */}
+        <Poster
+          path={t.poster_path}
+          titulo={t.titulo}
+          className="transition duration-300 group-hover:scale-[1.03] max-sm:aspect-[16/10] max-sm:object-[center_20%] sm:aspect-auto sm:h-full sm:min-h-72 sm:w-full"
+        />
       </button>
 
       {/* Conteúdo */}
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:p-5">
         <header>
           <div className="flex items-start justify-between gap-3">
-            <button onClick={() => onDetalhes?.(t)} className="text-left">
-              <h3 className="text-lg font-semibold leading-tight hover:text-cine-accent-strong">{t.titulo}</h3>
+            <button onClick={() => onDetalhes?.(t)} className="min-w-0 text-left">
+              <h3 className="font-display text-xl leading-tight decoration-2 underline-offset-4 hover:underline sm:text-2xl">{t.titulo}</h3>
             </button>
             <Compatibilidade valor={t.compatibilidade} />
           </div>
-          {t.titulo_original && t.titulo_original !== t.titulo && (
-            <p className="text-xs italic text-cine-muted">{t.titulo_original}</p>
-          )}
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-cine-muted">
+          {t.titulo_original && t.titulo_original !== t.titulo && <p className="text-sm italic text-cine-muted">{t.titulo_original}</p>}
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-cine-muted">
             {meta.join(' · ')}
             {t.classificacao && (
-              <span className="rounded border border-cine-border px-1.5 text-[11px] font-semibold text-cine-text">{t.classificacao}</span>
+              <span className="rounded border-2 border-cine-text px-1.5 text-xs font-extrabold text-cine-text">{t.classificacao}</span>
             )}
           </p>
           {!!t.generos?.length && (
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {t.generos.slice(0, 4).map((g) => (
-                <li key={g.id} className="rounded-full bg-cine-surface-2 px-2.5 py-0.5 text-xs text-cine-muted">
+                <li key={g.id} className="rounded-full bg-cine-surface-2 px-2.5 py-0.5 text-xs font-semibold text-cine-muted">
                   {g.nome}
                 </li>
               ))}
@@ -70,19 +75,24 @@ export default function MovieCard({ titulo: t, onMarcar, onDetalhes }) {
         </header>
 
         {t.motivo && (
-          <div className="rounded-xl border-l-4 border-cine-accent bg-cine-accent/10 px-3.5 py-2.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-cine-accent">
-              Por que pra você {t.motivo_por === 'ia' && <span title="Explicação gerada por IA">✨</span>}
+          <div className="rounded-xl bg-cine-surface-2 px-3.5 py-3">
+            <p className="flex items-center gap-2 font-display text-sm text-cine-accent">
+              Por que pra você
+              {t.motivo_por === 'ia' && (
+                <span title="Explicação gerada por IA" className="rounded-md bg-cine-text px-1.5 py-0.5 font-sans text-xs font-extrabold tracking-wider text-bm-manteiga">
+                  IA
+                </span>
+              )}
             </p>
-            <p className="mt-0.5 text-sm text-cine-text">{t.motivo}</p>
+            <p className="mt-1 text-sm font-medium text-cine-text">{t.motivo}</p>
             <TemasEmComum temas={t.temas_em_comum} />
           </div>
         )}
 
         {t.sinopse && (
           <div>
-            <p className="line-clamp-4 text-sm leading-relaxed text-cine-text/80">{t.sinopse}</p>
-            {t.sinopse_original && <p className="mt-1 text-[11px] text-cine-muted">(sinopse original, em inglês)</p>}
+            <p className="line-clamp-4 text-sm leading-relaxed text-cine-text/85">{t.sinopse}</p>
+            {t.sinopse_original && <p className="mt-1 text-xs text-cine-muted">(sinopse original, em inglês)</p>}
           </div>
         )}
 
@@ -96,27 +106,27 @@ export default function MovieCard({ titulo: t, onMarcar, onDetalhes }) {
         <div className="flex flex-wrap gap-2">
           <BotaoNetflix titulo={t.titulo} />
           {t.trailer_key && (
-            <button className="btn-secundario py-2 text-sm" onClick={() => setTrailer(true)}>
-              🎞️ Trailer
+            <button className="btn-secundario min-h-10 py-1.5 text-sm" onClick={() => setTrailer(true)}>
+              <IconeFilme tamanho={16} /> Trailer
             </button>
           )}
         </div>
 
         {/* Ações */}
-        <div className="mt-auto grid grid-cols-3 gap-2 border-t border-cine-border/60 pt-3">
-          <button className="btn-fantasma flex-col gap-0.5 sm:flex-row" disabled={ocupado} onClick={() => setDialogo('nota')}>
-            ✅ <span>Já vi</span>
+        <div className="mt-auto grid grid-cols-3 gap-2 border-t-2 border-cine-border pt-3">
+          <button className="btn-fantasma flex-col gap-1 rounded-xl sm:flex-row" disabled={ocupado} onClick={() => setDialogo('nota')}>
+            <IconeCheck /> <span>Já vi</span>
           </button>
           <button
-            className={`btn-fantasma flex-col gap-0.5 sm:flex-row ${naLista ? 'bg-cine-accent/10 text-cine-accent-strong' : ''}`}
+            className={`btn-fantasma flex-col gap-1 rounded-xl sm:flex-row ${naLista ? 'bg-cine-text text-bm-manteiga hover:bg-cine-text hover:text-bm-manteiga' : ''}`}
             disabled={ocupado}
             aria-pressed={naLista}
             onClick={() => marcar({ status: naLista ? null : 'quero_ver' })}
           >
-            🔖 <span>{naLista ? 'Na lista' : 'Quero ver'}</span>
+            <IconeMarcador /> <span>{naLista ? 'Na lista' : 'Quero ver'}</span>
           </button>
-          <button className="btn-fantasma flex-col gap-0.5 sm:flex-row" disabled={ocupado} onClick={() => setDialogo('nao')}>
-            🚫 <span className="text-center leading-tight">Não me interessa</span>
+          <button className="btn-fantasma flex-col gap-1 rounded-xl sm:flex-row" disabled={ocupado} onClick={() => setDialogo('nao')}>
+            <IconeProibido /> <span className="text-center leading-tight">Não me interessa</span>
           </button>
         </div>
       </div>
@@ -132,32 +142,15 @@ export default function MovieCard({ titulo: t, onMarcar, onDetalhes }) {
   );
 }
 
-// Selo "87% compatível": anel que preenche conforme a compatibilidade com o perfil
+// Selo de compatibilidade: um balde de pipoca que enche até o match, com o número e a palavra.
+// É a assinatura do mundo Bomboniere nas telas de uso.
 export function Compatibilidade({ valor, grande = false }) {
   if (valor == null) return null;
-  const tamanho = grande ? 56 : 44;
-  const raio = tamanho / 2 - 4;
-  const circ = 2 * Math.PI * raio;
   return (
     <div className="flex shrink-0 flex-col items-center" title={`${valor}% compatível com o seu perfil de gosto`}>
-      <svg width={tamanho} height={tamanho} viewBox={`0 0 ${tamanho} ${tamanho}`} role="img" aria-label={`${valor}% compatível`}>
-        <circle cx={tamanho / 2} cy={tamanho / 2} r={raio} fill="none" stroke="var(--color-cine-surface-2)" strokeWidth="4" />
-        <circle
-          cx={tamanho / 2}
-          cy={tamanho / 2}
-          r={raio}
-          fill="none"
-          stroke="var(--color-cine-accent)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray={`${(valor / 100) * circ} ${circ}`}
-          transform={`rotate(-90 ${tamanho / 2} ${tamanho / 2})`}
-        />
-        <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" className="fill-cine-text text-[12px] font-bold" style={grande ? { fontSize: 15 } : undefined}>
-          {valor}%
-        </text>
-      </svg>
-      <span className="mt-0.5 text-[10px] uppercase tracking-wide text-cine-muted">match</span>
+      <BaldeMatch valor={valor} decorativo className={grande ? 'w-14' : 'w-11'} />
+      <span className={`mt-0.5 font-display leading-none ${grande ? 'text-xl' : 'text-base'}`}>{valor}%</span>
+      <span className="mt-0.5 text-xs font-bold text-cine-muted">{palavraMatch(valor)}</span>
     </div>
   );
 }
@@ -166,10 +159,10 @@ export function Compatibilidade({ valor, grande = false }) {
 export function TemasEmComum({ temas }) {
   if (!temas?.length) return null;
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-cine-muted">
+    <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-cine-muted">
       Em comum com seus favoritos:
       {temas.slice(0, 3).map((t) => (
-        <span key={t} className="rounded-full border border-cine-accent/30 px-2 py-0.5 text-cine-accent-strong">
+        <span key={t} className="rounded-full border-2 border-cine-accent/40 bg-cine-surface px-2 py-0.5 font-bold text-cine-accent-strong">
           {t}
         </span>
       ))}
@@ -196,7 +189,8 @@ export function MovieCardSkeleton() {
 
 export function MovieGrid({ itens, carregando, onMarcar, onDetalhes, quantidadeSkeleton = 6 }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    // Uma coluna: ao lado do menu lateral, dois cards por linha ficariam estreitos demais para ler
+    <div className="grid gap-5">
       {carregando
         ? Array.from({ length: quantidadeSkeleton }, (_, i) => <MovieCardSkeleton key={i} />)
         : itens.map((t) => <MovieCard key={`${t.tipo}:${t.tmdb_id}`} titulo={t} onMarcar={onMarcar} onDetalhes={onDetalhes} />)}

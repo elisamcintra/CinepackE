@@ -77,7 +77,7 @@ export default function FilterForm({ valorInicial, textoInicial = '', onPesquisa
       {/* Texto livre com IA */}
       <div>
         <label htmlFor="texto-livre" className="rotulo">
-          ✨ Descreva o que você quer ver
+          Descreva o que você quer ver
         </label>
         <input
           id="texto-livre"
@@ -230,11 +230,11 @@ export default function FilterForm({ valorInicial, textoInicial = '', onPesquisa
               role="switch"
               aria-checked={f.joias}
               onClick={() => set('joias', !f.joias)}
-              className={`relative h-7 w-12 rounded-full transition ${f.joias ? 'bg-cine-accent' : 'bg-cine-border'}`}
+              className={`relative h-8 w-14 shrink-0 rounded-full border-2 border-cine-text transition ${f.joias ? 'bg-bm-cereja' : 'bg-cine-surface-2'}`}
             >
-              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition ${f.joias ? 'left-6' : 'left-1'}`} />
+              <span className={`absolute top-0.5 h-6 w-6 rounded-full border-2 border-cine-text bg-cine-surface transition-all ${f.joias ? 'left-[1.625rem]' : 'left-0.5'}`} />
             </button>
-            <span className="text-sm text-cine-muted">💎 Nota alta, pouca gente viu</span>
+            <span className="text-sm font-semibold">Nota alta, pouca gente viu</span>
           </label>
         </Campo>
       </div>
@@ -244,7 +244,7 @@ export default function FilterForm({ valorInicial, textoInicial = '', onPesquisa
           Limpar filtros
         </button>
         <button type="submit" className="btn-primario" disabled={carregando}>
-          {carregando ? 'Pesquisando…' : `🔍 ${botaoTexto}`}
+          {carregando ? 'Pesquisando…' : botaoTexto}
         </button>
       </div>
     </form>
@@ -279,14 +279,14 @@ function Chips({ itens, selecionados, onAlternar, negativo = false, carregando =
 
 function Segmentado({ opcoes, valor, onChange }) {
   return (
-    <div className="inline-flex flex-wrap rounded-xl border border-cine-border bg-cine-bg p-1">
+    <div className="inline-flex flex-wrap gap-1 rounded-[1.375rem] bg-cine-surface-2 p-1">
       {opcoes.map(([id, texto]) => (
         <button
           key={id}
           type="button"
           aria-pressed={valor === id}
           onClick={() => onChange(id)}
-          className={`rounded-lg px-3 py-1.5 text-sm transition ${valor === id ? 'bg-cine-accent font-semibold text-black' : 'text-cine-muted hover:text-cine-text'}`}
+          className={`min-h-10 rounded-full px-4 py-1.5 text-sm font-bold transition ${valor === id ? 'bg-cine-text text-bm-manteiga' : 'text-cine-text hover:bg-cine-surface'}`}
         >
           {texto}
         </button>

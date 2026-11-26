@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { EmptyState, ErrorState } from '../../../../shared/ui/States.jsx';
 import { RateDialog } from '../../components/ActionDialogs.jsx';
+import CabecalhoPagina from '../../components/bomboniere/CabecalhoPagina.jsx';
+import { IconeCheck, IconeLixeira, IconeMarcador } from '../../components/bomboniere/Icones.jsx';
 import Poster from '../../components/Poster.jsx';
 import RatingStars from '../../components/RatingStars.jsx';
 import { cmApi } from '../../lib/api.js';
@@ -51,25 +53,34 @@ export default function MinhaLista({ status }) {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-5xl tracking-wide">{jaVi ? 'Já vi' : 'Quero ver'}</h1>
-          <p className="text-sm text-cine-muted">
-            {estado.itens ? `${estado.itens.length} título${estado.itens.length === 1 ? '' : 's'}` : 'Carregando…'}
-            {jaVi && ' · suas notas ajudam a ajustar o seu perfil'}
-          </p>
+      <CabecalhoPagina titulo={jaVi ? 'Já vi' : 'Quero ver'}>
+        {estado.itens ? `${estado.itens.length} título${estado.itens.length === 1 ? '' : 's'}` : 'Carregando…'}
+        {jaVi && ' · suas notas ajudam a ajustar o seu perfil'}
+      </CabecalhoPagina>
+
+      {!!estado.itens?.length && (
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="filtro-lista" className="sr-only">
+            Filtrar por nome
+          </label>
+          <input
+            id="filtro-lista"
+            className="campo w-full py-2 sm:w-64"
+            placeholder="Filtrar por nome…"
+            value={filtro}
+            onChange={(e) => setFiltro(e.target.value)}
+          />
+          {jaVi && (
+            <button
+              className={`chip ${somenteAvaliados ? 'chip-ativo' : ''}`}
+              aria-pressed={somenteAvaliados}
+              onClick={() => setSomenteAvaliados((s) => !s)}
+            >
+              Só avaliados
+            </button>
+          )}
         </div>
-        {!!estado.itens?.length && (
-          <div className="flex flex-wrap items-center gap-2">
-            <input className="campo w-56 py-2" placeholder="Filtrar por nome…" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
-            {jaVi && (
-              <button className={`chip ${somenteAvaliados ? 'chip-ativo' : ''}`} onClick={() => setSomenteAvaliados((s) => !s)}>
-                ★ Só avaliados
-              </button>
-            )}
-          </div>
-        )}
-      </header>
+      )}
 
       {estado.carregando ? (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -79,7 +90,7 @@ export default function MinhaLista({ status }) {
         </ul>
       ) : !estado.itens.length ? (
         <EmptyState
-          icone={jaVi ? '✅' : '🔖'}
+          icone={jaVi ? <IconeCheck tamanho={32} /> : <IconeMarcador tamanho={32} />}
           titulo={jaVi ? 'Nada por aqui ainda' : 'Sua lista está vazia'}
           acao={
             <Link to="/cinematch/app/para-voce" className="btn-primario">
@@ -87,19 +98,19 @@ export default function MinhaLista({ status }) {
             </Link>
           }
         >
-          {jaVi ? 'Marque "Já vi" nos cards ou importe seu histórico da Netflix.' : 'Clique em "🔖 Quero ver" nos cards para guardar títulos aqui.'}
+          {jaVi ? 'Marque "Já vi" nos cards ou importe seu histórico da Netflix.' : 'Toque em "Quero ver" nos cards para guardar títulos aqui.'}
         </EmptyState>
       ) : (
         <>
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {visiveis.slice(0, limite).map((t) => (
               <li key={`${t.tipo}:${t.tmdb_id}`} className="cartao flex flex-col overflow-hidden">
-                <button onClick={() => abrirDetalhes(t)} className="block" aria-label={`Ver detalhes de ${t.titulo}`}>
+                <button onClick={() => abrirDetalhes(t)} className="block border-b-[3px] border-cine-text" aria-label={`Ver detalhes de ${t.titulo}`}>
                   <Poster path={t.poster_path} titulo={t.titulo} />
                 </button>
                 <div className="flex flex-1 flex-col gap-2 p-3">
-                  <p className="line-clamp-2 text-sm font-medium leading-snug">{t.titulo}</p>
-                  <p className="text-xs text-cine-muted">
+                  <p className="line-clamp-2 font-display text-sm leading-snug">{t.titulo}</p>
+                  <p className="text-xs font-semibold text-cine-muted">
                     {t.tipo === 'tv' ? 'Série' : 'Filme'}
                     {t.ano ? ` · ${t.ano}` : ''}
                   </p>
@@ -107,11 +118,16 @@ export default function MinhaLista({ status }) {
                     <RatingStars valor={t.nota || 0} tamanho="text-xl" onChange={(nota) => marcar(t, { status: 'ja_vi', nota })} />
                   ) : (
                     <div className="mt-auto flex gap-1">
-                      <button className="btn-fantasma flex-1 px-2" onClick={() => setAvaliando(t)}>
-                        ✅ Já vi
+                      <button className="btn-fantasma min-h-11 flex-1 px-2" onClick={() => setAvaliando(t)}>
+                        <IconeCheck tamanho={16} /> Já vi
                       </button>
-                      <button className="btn-fantasma px-2" aria-label={`Remover ${t.titulo}`} onClick={() => marcar(t, { status: null })}>
-                        🗑️
+                      <button
+                        className="btn-fantasma min-h-11 min-w-11 px-2"
+                        aria-label={`Remover ${t.titulo} da lista`}
+                        title="Remover da lista"
+                        onClick={() => marcar(t, { status: null })}
+                      >
+                        <IconeLixeira tamanho={18} />
                       </button>
                     </div>
                   )}

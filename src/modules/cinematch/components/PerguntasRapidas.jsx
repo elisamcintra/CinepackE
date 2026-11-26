@@ -4,25 +4,27 @@ import { useCallback, useEffect, useState } from 'react';
 import Modal from '../../../shared/ui/Modal.jsx';
 import { useToast } from '../../../shared/ui/Toast.jsx';
 import { cmApi } from '../lib/api.js';
+import BaldeMatch from './bomboniere/BaldeMatch.jsx';
+import { IconeSeta } from './bomboniere/Icones.jsx';
 import Poster from './Poster.jsx';
 
 const PERGUNTAS = {
   gostou: {
     texto: 'Você gostou?',
     opcoes: [
-      { resposta: 'amei', emoji: '😍', texto: 'Amei' },
-      { resposta: 'gostei', emoji: '👍', texto: 'Gostei' },
-      { resposta: 'mais_ou_menos', emoji: '😐', texto: 'Mais ou menos' },
+      { resposta: 'amei', texto: 'Amei' },
+      { resposta: 'gostei', texto: 'Gostei' },
+      { resposta: 'mais_ou_menos', texto: 'Mais ou menos' },
       { resposta: 'nao_gostei', emoji: '👎', texto: 'Não gostei' },
-      { resposta: 'nao_lembro', emoji: '🤷', texto: 'Não lembro' },
+      { resposta: 'nao_lembro', texto: 'Não lembro' },
     ],
   },
   parou: {
     texto: 'Você parou no começo. Por quê?',
     opcoes: [
       { resposta: 'nao_gostei', emoji: '👎', texto: 'Não gostei' },
-      { resposta: 'vou_continuar', emoji: '⏳', texto: 'Ainda vou ver' },
-      { resposta: 'outro_motivo', emoji: '🤷', texto: 'Outro motivo' },
+      { resposta: 'vou_continuar', texto: 'Ainda vou ver' },
+      { resposta: 'outro_motivo', texto: 'Outro motivo' },
     ],
   },
 };
@@ -59,7 +61,7 @@ export function PerguntasRapidas({ aberto, onFechar, onConcluir }) {
       const r = await cmApi.responderPergunta({ tipo: atual.tipo, tmdb_id: atual.tmdb_id, pergunta: atual.pergunta, resposta });
       setRespostas((x) => ({ ...x, [atual.id]: resposta }));
       setIndice((i) => i + 1);
-      if (r.perfil_atualizando) toast('🧬 Suas respostas estão atualizando seu perfil de gosto.');
+      if (r.perfil_atualizando) toast('Suas respostas estão atualizando seu perfil de gosto.');
     } catch (e) {
       toast(e.message, 'erro');
     } finally {
@@ -83,7 +85,7 @@ export function PerguntasRapidas({ aberto, onFechar, onConcluir }) {
         </div>
       ) : terminou || !lista.length ? (
         <div className="space-y-4 py-4 text-center">
-          <p className="text-4xl" aria-hidden>{respondidas ? '🎉' : '✅'}</p>
+          <BaldeMatch valor={respondidas ? 100 : 0} decorativo className="mx-auto w-16" />
           <p className="font-semibold">{respondidas ? `Pronto! ${respondidas} ${respondidas === 1 ? 'resposta' : 'respostas'}.` : 'Nenhuma pergunta pendente agora.'}</p>
           {!!respondidas && (
             <p className="text-sm text-cine-muted">
@@ -134,14 +136,14 @@ export function PerguntasRapidas({ aberto, onFechar, onConcluir }) {
                 onClick={() => responder(o.resposta)}
                 className={`btn-secundario flex items-center justify-center gap-2 py-3.5 text-base ${respostas[atual.id] === o.resposta ? 'ring-2 ring-cine-accent' : ''} ${i === todas.length - 1 && todas.length % 2 ? 'col-span-2' : ''}`}
               >
-                <span aria-hidden>{o.emoji}</span> {o.texto}
+                {o.texto}
               </button>
             ))}
           </div>
 
           <div className="flex items-center justify-between text-sm">
             <button type="button" className="btn-fantasma" disabled={indice === 0 || enviando} onClick={() => setIndice((i) => Math.max(0, i - 1))}>
-              ↩ Voltar
+              <IconeSeta voltar tamanho={16} /> Voltar
             </button>
             <button type="button" className="btn-fantasma" disabled={enviando} onClick={() => setIndice((i) => i + 1)}>
               Pular
@@ -186,12 +188,12 @@ export function ConvitePerguntas({ onConcluir }) {
     <>
       <div className="cartao flex flex-wrap items-center justify-between gap-3 px-5 py-4">
         <p className="text-sm">
-          🎯 <strong>Suas recomendações melhoram com a sua opinião.</strong>{' '}
+          <strong>Suas recomendações melhoram com a sua opinião.</strong>{' '}
           <span className="text-cine-muted">{resumo.pendentes} títulos que você viu ainda não têm nota. Responda com um toque, ~1 minuto.</span>
         </p>
-        <div className="flex gap-2">
-          <button className="btn-primario text-sm" onClick={() => setAberto(true)}>Responder 10 perguntas</button>
-          <button className="btn-fantasma text-sm" onClick={esconder}>Agora não</button>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <button className="btn-primario text-base" onClick={() => setAberto(true)}>Responder 10 perguntas</button>
+          <button className="btn-fantasma min-h-11 text-sm" onClick={esconder}>Agora não</button>
         </div>
       </div>
       <PerguntasRapidas
@@ -222,11 +224,11 @@ export function MelhorarRecomendacoes() {
     <section className="cartao space-y-4 p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">🎯 Melhorar minhas recomendações</h2>
+          <h2 className="font-display text-xl">Melhorar minhas recomendações</h2>
           <p className="text-sm text-cine-muted">
             {resumo.pendentes
               ? `${resumo.pendentes} títulos que você viu ainda não têm a sua opinião. Os que mais pesam nas recomendações vêm primeiro.`
-              : 'Você já deu a sua opinião sobre todos os títulos que viu. 🎉'}
+              : 'Você já deu a sua opinião sobre todos os títulos que viu.'}
             {resumo.respondidas ? ` Você já respondeu ${resumo.respondidas}.` : ''}
           </p>
         </div>

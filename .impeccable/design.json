@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T18:15:07.522Z",
+  "generatedAt": "2026-11-26T18:41:18.788Z",
   "title": "Design System: CineMatch",
   "extensions": {
     "colorMeta": {
@@ -213,9 +213,17 @@
         "displayName": "Letreiro no celular",
         "purpose": "A mesma promessa em 2.25rem."
       },
+      "titulo-pagina-celular": {
+        "displayName": "Título de página no celular",
+        "purpose": "Cabeçalho de página do painel (3rem no computador)."
+      },
       "titulo": {
         "displayName": "Título",
         "purpose": "Títulos de papel e de combo."
+      },
+      "titulo-card": {
+        "displayName": "Título de card",
+        "purpose": "Nome do filme ou série no card de recomendação."
       },
       "marca": {
         "displayName": "Marca",
@@ -337,6 +345,22 @@
       "css": ".ds-nav{display:flex;gap:8px;font-family:Figtree,system-ui,sans-serif}.ds-nav-item{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:2px solid #2b1b17;border-radius:9999px;background:#fff8ec;color:#2b1b17;font-size:.875rem;font-weight:700;text-decoration:none;transition:background-color .15s}.ds-nav-item:hover{background:#f1e3c4}.ds-ativo,.ds-ativo:hover{background:#2b1b17;color:#ffd23f}.ds-nav-item:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
     },
     {
+      "name": "Chips de filtro",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtros de tempo e clima; o selecionado vira chocolate, o bloqueado vira vinho.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Até 1h30</button><button class=\"ds-chip\" aria-pressed=\"true\">Intenso</button><button class=\"ds-chip ds-chip-neg\" aria-pressed=\"true\">Reality show</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;font-family:Figtree,system-ui,sans-serif}.ds-chip{min-height:40px;padding:6px 14px;border:2px solid #2b1b17;border-radius:9999px;background:#fff8ec;color:#2b1b17;font:600 .875rem Figtree,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-chip:hover{background:#f1e3c4}.ds-chip[aria-pressed=\"true\"]{background:#2b1b17;color:#ffd23f}.ds-chip.ds-chip-neg[aria-pressed=\"true\"]{border-color:#8c1424;background:#fde2e4;color:#8c1424}.ds-chip:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Abas do painel",
+      "kind": "nav",
+      "refersTo": "aba-painel",
+      "description": "Menu do painel: coluna lateral no computador, faixa rolável no celular.",
+      "html": "<nav class=\"ds-abas-painel\" aria-label=\"Seções\"><a class=\"ds-aba-p ds-ativa\" href=\"#\" aria-current=\"page\">Para você</a><a class=\"ds-aba-p\" href=\"#\">Pesquisar</a><a class=\"ds-aba-p\" href=\"#\">Meu gosto</a></nav>",
+      "css": ".ds-abas-painel{display:flex;flex-direction:column;gap:8px;width:210px;font-family:Figtree,system-ui,sans-serif}.ds-aba-p{display:flex;align-items:center;height:44px;padding:0 16px;border:2px solid #2b1b17;border-radius:9999px;background:#fff8ec;color:#2b1b17;font-size:.875rem;font-weight:700;text-decoration:none;transition:background-color .15s}.ds-aba-p:hover{background:#f1e3c4}.ds-ativa,.ds-ativa:hover{background:#2b1b17;color:#ffd23f}.ds-aba-p:focus-visible{outline:3px solid #2b1b17;outline-offset:3px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
       "name": "Senha de pedido",
       "kind": "card",
       "refersTo": "papel",
@@ -363,7 +387,7 @@
   ],
   "narrative": {
     "northStar": "A Bomboniere",
-    "overview": "O CineMatch é o balcão de pipoca e doces do cinema. O chão da página é amarelo manteiga, um toldo listrado cereja e branco abre toda tela, e a marca fica pendurada embaixo dele como uma placa chocolate. As promessas aparecem num quadro de cardápio chocolate em letras grossas. Formulários, recomendações e combos são papéis branco-balde com contorno chocolate, como senhas e saquinhos do balcão. Cada recomendação é um pedido: chega numa senha numerada, com o match dito em número e em palavras, e um balde que enche até o ponto do seu gosto.\n\nO clima é claro, quente e brincalhão sem ficar infantil. A brincadeira mora em poucos objetos (o toldo, o balde, a senha, as pipocas caindo), e todo o resto é leitura limpa em Figtree sobre papel. A página é pensada primeiro para o celular, porque o CineMatch vai virar app: no celular tudo vem numa coluna, com o pedido ao alcance do polegar; no computador, o quadro ocupa a largura toda e o balcão divide pedido e vitrine.\n\nO movimento é um momento só, com autoria: pipocas caem atrás do conteúdo, em três camadas de profundidade, e caem mais quando a pessoa rola; o balde enche quando aparece; a espera mostra a pipoca estourando no lugar de um spinner. O texto da frente nunca se mexe enquanto é lido, e tudo para quando o sistema pede menos movimento.",
+    "overview": "O CineMatch é o balcão de pipoca e doces do cinema. O chão da página é amarelo manteiga, um toldo listrado cereja e branco abre toda tela, e a marca fica pendurada embaixo dele como uma placa chocolate. As promessas aparecem num quadro de cardápio chocolate em letras grossas. Formulários, recomendações e combos são papéis branco-balde com contorno chocolate, como senhas e saquinhos do balcão. Cada recomendação é um pedido: chega numa senha numerada, com o match dito em número e em palavras, e um balde que enche até o ponto do seu gosto.\n\nO clima é claro, quente e brincalhão sem ficar infantil. A brincadeira mora em poucos objetos (o toldo, o balde, a senha, as pipocas caindo), e todo o resto é leitura limpa em Figtree sobre papel. A página é pensada primeiro para o celular, porque o CineMatch vai virar app: no celular tudo vem numa coluna, com o pedido ao alcance do polegar; no computador, o quadro ocupa a largura toda e o balcão divide pedido e vitrine.\n\nO movimento é um momento só, com autoria: nas telas de entrada, pipocas caem atrás do conteúdo, em três camadas de profundidade, e caem mais quando a pessoa rola; o balde enche quando aparece; a espera mostra a pipoca estourando no lugar de um spinner. O texto da frente nunca se mexe enquanto é lido, e tudo para quando o sistema pede menos movimento.\n\nO painel (Para você, Pesquisar, Quero ver, Já vi, Meu gosto) é uma tela de uso: a organização é a de um app comum (menu de abas, lista, detalhes em janela), e o mundo entra só pela letra, pelas cores, pela densidade e por um movimento de assinatura, o balde de match em cada recomendação. Lá não chove pipoca.",
     "keyCharacteristics": [
       "Chão manteiga em página inteira; nada de fundo branco ou creme.",
       "Listras cereja e balde só no toldo e no balde.",
@@ -413,7 +437,8 @@
       "Do desenhar ícones em SVG de traço arredondado de 2,5px na cor do texto.",
       "Do montar a versão de celular como uma composição própria, com a ação principal na metade de baixo.",
       "Do manter o movimento ambiente atrás do conteúdo, num relógio só, e desligá-lo com `prefers-reduced-motion`.",
-      "Do marcar toda recomendação ilustrativa com a etiqueta \"EXEMPLO\"."
+      "Do marcar toda recomendação ilustrativa com a etiqueta \"EXEMPLO\".",
+      "Do abrir cada página do painel com o cabeçalho de página e mostrar o match de cada recomendação com o balde."
     ],
     "donts": [
       "Don't trocar o chão manteiga por branco, creme ou fundo escuro.",
@@ -423,6 +448,8 @@
       "Don't usar Bowlby One em parágrafos, rótulos de campo ou botões secundários.",
       "Don't usar cereja comum em texto menor que 24px.",
       "Don't pôr sombra em papéis em repouso nem sombra dura deslocada.",
+      "Don't pôr movimento ambiente (como a chuva de pipoca) atrás de listas e telas de uso.",
+      "Don't usar texto menor que 12px.",
       "Don't remover a atribuição TMDB / JustWatch / Trakt do rodapé."
     ]
   }

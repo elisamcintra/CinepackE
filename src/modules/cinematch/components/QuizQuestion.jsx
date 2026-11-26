@@ -34,7 +34,7 @@ export default function QuizQuestion({ pergunta, resposta, onChange }) {
               <span
                 className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center border text-xs font-bold ${
                   pergunta.multipla ? 'rounded-md' : 'rounded-full'
-                } ${ativa ? 'border-cine-accent bg-cine-accent text-black' : 'border-cine-muted'}`}
+                } ${ativa ? 'border-cine-accent bg-cine-accent text-bm-balde' : 'border-cine-muted'}`}
                 aria-hidden
               >
                 {ativa && '✓'}

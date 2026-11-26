@@ -18,11 +18,11 @@ export default function Ratings({ titulo, compacto = false }) {
       {itens.map((i) => (
         <div
           key={i.nome}
-          className="rounded-lg border border-cine-border bg-cine-bg/60 px-2.5 py-1.5"
+          className="rounded-xl border-2 border-cine-text/15 bg-cine-surface px-3 py-1.5"
           title={i.extra ? `${i.nome}: ${i.valor} (${i.extra})` : `${i.nome}: ${i.valor}`}
         >
-          <dt className="text-[10px] uppercase tracking-wide text-cine-muted">{compacto ? i.curto || i.nome : i.nome}</dt>
-          <dd className="text-sm font-semibold text-cine-text">
+          <dt className="text-xs font-bold uppercase tracking-wide text-cine-muted">{compacto ? i.curto || i.nome : i.nome}</dt>
+          <dd className="font-display text-base leading-tight text-cine-text">
             {i.url ? (
               <a href={i.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="hover:underline">
                 {i.valor}
@@ -30,7 +30,7 @@ export default function Ratings({ titulo, compacto = false }) {
             ) : (
               i.valor
             )}
-            {!compacto && i.extra && <span className="ml-1 text-[11px] font-normal text-cine-muted">({i.extra})</span>}
+            {!compacto && i.extra && <span className="ml-1 font-sans text-xs font-semibold text-cine-muted">({i.extra})</span>}
           </dd>
         </div>
       ))}

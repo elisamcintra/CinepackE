@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import Spinner from '../../../../shared/ui/Spinner.jsx';
+import CabecalhoPagina from '../../components/bomboniere/CabecalhoPagina.jsx';
+import Estourando from '../../components/bomboniere/Estourando.jsx';
+import Pipoca from '../../components/bomboniere/Pipoca.jsx';
 import FilterForm from '../../components/FilterForm.jsx';
 import { cmApi } from '../../lib/api.js';
 import { ultimoFiltro } from '../../lib/profile.js';
@@ -37,15 +39,14 @@ export default function Pesquisar() {
 
   return (
     <section className="space-y-6">
-      <header>
-        <h1 className="font-display text-5xl tracking-wide">Pesquisar</h1>
-        <p className="text-sm text-cine-muted">Combine filtros ou descreva com suas palavras. Tudo já verificado na Netflix Brasil.</p>
-      </header>
+      <CabecalhoPagina titulo="Pesquisar">
+        Combine filtros ou descreva com suas palavras. Tudo já verificado na Netflix Brasil.
+      </CabecalhoPagina>
 
       <div className="cartao p-5 sm:p-6">
         {inicial === undefined ? (
           <div className="grid h-40 place-items-center">
-            <Spinner />
+            <Estourando texto="Lembrando seus últimos filtros…" />
           </div>
         ) : (
           <FilterForm valorInicial={inicial?.filtros} textoInicial={inicial?.texto || ''} onPesquisar={pesquisar} carregando={estado.carregando} />
@@ -54,7 +55,9 @@ export default function Pesquisar() {
 
       <div aria-live="polite">
         {!estado.carregando && !estado.dados && !estado.erro ? (
-          <p className="py-8 text-center text-cine-muted">Escolha os filtros e clique em Pesquisar. 🍿</p>
+          <p className="flex items-center justify-center gap-2 py-8 text-center font-semibold">
+            <Pipoca tamanho={24} /> Escolha os filtros e clique em Pesquisar.
+          </p>
         ) : (
           <SearchResults estado={estado} onTentar={() => pesquisar(estado.filtros, estado.texto)} />
         )}

@@ -1,4 +1,6 @@
 import { EmptyState, ErrorState } from '../../../../shared/ui/States.jsx';
+import Estourando from '../../components/bomboniere/Estourando.jsx';
+import { IconeLupa } from '../../components/bomboniere/Icones.jsx';
 import { MovieGrid } from '../../components/MovieCard.jsx';
 import { useDashboard } from './DashboardContext.js';
 
@@ -10,7 +12,9 @@ export default function SearchResults({ estado, onTentar }) {
   if (estado.carregando) {
     return (
       <>
-        <p className="mb-4 animate-pulse text-sm text-cine-muted">Buscando e verificando cada título na Netflix Brasil…</p>
+        <div className="mb-4">
+          <Estourando texto="Buscando e conferindo cada título na Netflix Brasil…" />
+        </div>
         <MovieGrid carregando quantidadeSkeleton={4} />
       </>
     );
@@ -21,18 +25,22 @@ export default function SearchResults({ estado, onTentar }) {
   return (
     <div className="space-y-4">
       {interpretacao?.explicacao && (
-        <p className="rounded-xl bg-cine-surface-2 px-4 py-2.5 text-sm text-cine-muted">
-          {interpretacao.por === 'ia' ? '✨ ' : ''}
+        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-cine-surface-2 px-4 py-3 text-sm font-semibold">
+          {interpretacao.por === 'ia' && (
+            <span title="Interpretado por IA" className="rounded-md bg-cine-text px-1.5 py-0.5 text-xs font-extrabold tracking-wider text-bm-manteiga">
+              IA
+            </span>
+          )}
           {interpretacao.explicacao}
         </p>
       )}
       {!itens.length ? (
-        <EmptyState icone="🔎" titulo="Nenhum resultado com esses filtros">
+        <EmptyState icone={<IconeLupa tamanho={32} />} titulo="Nenhum resultado com esses filtros">
           {aviso || 'Tente afrouxar a duração, o ano ou a nota mínima.'}
         </EmptyState>
       ) : (
         <>
-          <p className="text-sm text-cine-muted">
+          <p className="text-sm font-semibold text-cine-muted">
             {itens.length} título{itens.length > 1 ? 's' : ''} verificado{itens.length > 1 ? 's' : ''} na Netflix Brasil
             {aviso ? ` · ${aviso}` : ''}
           </p>

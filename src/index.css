@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
-/* Tema "sala de cinema": fundo quase preto, destaque âmbar (luz do projetor).
-   As cores viram classes do Tailwind, ex.: bg-cine-bg, text-cine-accent. */
+/* Os nomes semânticos antigos (cine-*) agora apontam para o mundo Bomboniere, então todo o app
+   usa a mesma paleta. Contraste medido (WCAG AA): caramelo sobre palha 6,3:1; destaque (cereja-escuro)
+   sobre manteiga 4,7:1; destaque-forte sobre fundo cereja a 15% 6,7:1; barra de gráfico sobre palha 3,9:1. */
 @theme {
-  --color-cine-bg: #0b0a0f;
-  --color-cine-surface: #16141c;
-  --color-cine-surface-2: #201d28;
-  --color-cine-border: #2c2836;
-  --color-cine-text: #f2eee8;
-  --color-cine-muted: #9a94a6;
-  --color-cine-accent: #f5a524;
-  --color-cine-accent-strong: #ffb938;
-  --color-cine-danger: #ef4444;
-  --color-cine-ok: #22c55e;
-  /* Cor das barras dos gráficos (validada contra o fundo escuro: contraste e luminosidade) */
-  --color-cine-chart: #c98216;
+  --color-cine-bg: #ffd23f; /* chão manteiga */
+  --color-cine-surface: #fff8ec; /* papel balde */
+  --color-cine-surface-2: #f1e3c4; /* palha */
+  --color-cine-border: #d9c49c; /* divisórias suaves; contornos de papel usam chocolate */
+  --color-cine-text: #2b1b17; /* chocolate */
+  --color-cine-muted: #6b4a2b; /* caramelo */
+  --color-cine-accent: #b01e33; /* cereja-escuro: texto, ícones e traços de destaque */
+  --color-cine-accent-strong: #8f1729; /* texto sobre fundos cereja translúcidos */
+  --color-cine-danger: #8c1424; /* vinho */
+  --color-cine-ok: #1a6b5f; /* menta */
+  --color-cine-chart: #d7263d; /* barras dos gráficos */
 
-  --font-display: "Bebas Neue", "Impact", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Bowlby One", "Arial Black", sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
 
   /* Mundo "Bomboniere" (redesign; hoje nas telas de entrada, depois no app todo).
      Chão manteiga, listras cereja/balde, quadro de cardápio chocolate.
@@ -41,7 +41,8 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  scrollbar-color: #2b1b17 #ffd23f; /* barra chocolate sobre trilho manteiga */
 }
 
 body {
@@ -49,15 +50,9 @@ body {
   min-height: 100dvh;
 }
 
-/* Brilho suave no topo da página, como a luz de uma tela de cinema */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 420px;
-  pointer-events: none;
-  background: radial-gradient(ellipse 70% 100% at 50% 0%, rgb(245 165 36 / 0.08), transparent 70%);
-  z-index: -1;
+::selection {
+  background: var(--color-bm-cereja);
+  color: var(--color-bm-balde);
 }
 
 /* ---------- Animações ---------- */
@@ -75,41 +70,44 @@ body::before {
 
 /* ---------- Componentes reutilizáveis ---------- */
 @layer components {
+  /* Botões e campos do app inteiro, no vocabulário da Bomboniere (pílulas, contorno chocolate) */
   .btn-primario {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cine-accent px-5 py-2.5 font-semibold text-black
-      transition hover:bg-cine-accent-strong disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-bm-cereja px-6 py-2 font-letreiro text-lg leading-tight text-bm-balde
+      transition hover:bg-bm-cereja-escuro active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-secundario {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cine-border bg-cine-surface-2 px-4 py-2.5
-      font-medium text-cine-text transition hover:border-cine-muted disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-bm-chocolate bg-bm-balde px-5 py-2
+      font-bold text-bm-chocolate transition hover:bg-bm-palha disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-fantasma {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-cine-muted
-      transition hover:bg-cine-surface-2 hover:text-cine-text disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold text-bm-caramelo
+      transition hover:bg-bm-palha hover:text-bm-chocolate disabled:opacity-50;
   }
   .campo {
-    @apply w-full rounded-xl border border-cine-border bg-cine-bg px-4 py-2.5 text-cine-text placeholder:text-cine-muted/70
-      outline-none transition focus:border-cine-accent focus:ring-2 focus:ring-cine-accent/20;
+    @apply w-full rounded-xl border-2 border-bm-chocolate bg-white px-4 py-2.5 text-bm-chocolate caret-bm-cereja-escuro placeholder:text-bm-caramelo
+      outline-none transition focus:border-bm-cereja-escuro focus:ring-4 focus:ring-bm-cereja/25;
   }
   .rotulo {
-    @apply mb-1.5 block text-sm font-medium text-cine-muted;
+    @apply mb-1.5 block text-sm font-bold text-bm-chocolate;
   }
+  /* Chips de filtro: o selecionado vira chocolate com letra manteiga (como a navegação ativa) */
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-cine-border px-3 py-1.5 text-sm text-cine-muted
-      transition hover:border-cine-muted hover:text-cine-text;
+    @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-bm-chocolate bg-bm-balde px-3.5 py-1.5 text-sm font-semibold
+      text-bm-chocolate transition hover:bg-bm-palha;
   }
   .chip-ativo {
-    @apply border-cine-accent bg-cine-accent/15 text-cine-accent-strong hover:border-cine-accent hover:text-cine-accent-strong;
+    @apply bg-bm-chocolate text-bm-manteiga hover:bg-bm-chocolate;
   }
   .chip-negativo {
-    @apply border-cine-danger/70 bg-cine-danger/10 text-red-300 hover:border-cine-danger hover:text-red-300;
+    @apply border-bm-vinho bg-bm-rosa-claro text-bm-vinho hover:bg-bm-rosa-claro;
   }
+  /* Papel balde com contorno chocolate */
   .cartao {
-    @apply rounded-2xl border border-cine-border bg-cine-surface;
+    @apply rounded-2xl border-[3px] border-bm-chocolate bg-bm-balde;
   }
   .skeleton {
     @apply rounded-lg;
-    background: linear-gradient(90deg, var(--color-cine-surface-2) 25%, var(--color-cine-border) 50%, var(--color-cine-surface-2) 75%);
+    background: linear-gradient(90deg, var(--color-bm-palha) 25%, var(--color-bm-creme) 50%, var(--color-bm-palha) 75%);
     background-size: 200% 100%;
     animation: brilho 1.4s linear infinite;
   }
@@ -122,8 +120,22 @@ body::before {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cine-accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-bm-chocolate);
+  outline-offset: 3px;
+}
+/* Nos campos o foco é a borda cereja + anel (o contorno extra ficaria duplicado) */
+.campo:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- Mundo Bomboniere ---------- */

@@ -3,7 +3,7 @@ export default function Spinner({ className = 'h-8 w-8', label = 'Carregando' })
     <span
       role="status"
       aria-label={label}
-      className={`inline-block animate-spin rounded-full border-2 border-cine-border border-t-cine-accent ${className}`}
+      className={`inline-block animate-spin rounded-full border-[3px] border-cine-surface-2 border-t-bm-cereja ${className}`}
     />
   );
 }

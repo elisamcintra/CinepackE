@@ -25,7 +25,7 @@ export default function Rastreamento({ r }) {
 
   return (
     <details className="rounded-xl border border-cine-border bg-cine-surface-2/40 px-4 py-3 text-sm">
-      <summary className="cursor-pointer select-none font-semibold">🔍 Rastreamento da nota ({num(r.total)} pontos)</summary>
+      <summary className="cursor-pointer select-none font-bold">Rastreamento da nota ({num(r.total)} pontos)</summary>
 
       <table className="mt-3 w-full text-xs">
         <tbody>
@@ -50,7 +50,7 @@ export default function Rastreamento({ r }) {
 
       {r.ia?.escolhido && (
         <p className="mt-2 text-xs text-cine-muted">
-          ✨ A IA escolheu este título na posição {r.ia.posicao}
+          A IA escolheu este título na posição {r.ia.posicao}
           {r.ia.compatibilidade_ia != null && ` (compatibilidade da IA ${r.ia.compatibilidade_ia}% · das regras ${r.ia.compatibilidade_regras}%; a final mistura 70% e 30%)`}.
         </p>
       )}

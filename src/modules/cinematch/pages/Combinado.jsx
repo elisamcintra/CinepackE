@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 export default function Combinado() {
   return (
     <section className="mx-auto max-w-2xl py-6 text-center">
-      <span className="rounded-full bg-cine-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-black">Recomendado</span>
+      <span className="rounded-full bg-cine-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-bm-balde">Recomendado</span>
       <h1 className="mt-4 font-display text-5xl tracking-wide">Histórico + Quiz</h1>
       <p className="mt-3 text-cine-muted">
         O histórico mostra o que você <strong className="text-cine-text">realmente assiste</strong>. O quiz mostra o que você{' '}
@@ -14,7 +14,7 @@ export default function Combinado() {
 
       <ol className="mx-auto mt-10 grid max-w-lg gap-3 text-left">
         <li className="cartao flex items-center gap-4 p-4">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-black">1</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cine-accent font-bold text-bm-balde">1</span>
           <span>
             <strong>Histórico da Netflix</strong>
             <span className="block text-sm text-cine-muted">Baixe o arquivo, envie e avalie rapidinho os principais.</span>

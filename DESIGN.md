@@ -31,11 +31,21 @@ typography:
     fontSize: "2.25rem"
     fontWeight: 400
     lineHeight: 1.02
+  titulo-pagina-celular:
+    fontFamily: "Bowlby One, Arial Black, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 400
+    lineHeight: 1.05
   titulo:
     fontFamily: "Bowlby One, Arial Black, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 400
     lineHeight: 1.25
+  titulo-card:
+    fontFamily: "Bowlby One, Arial Black, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1.2
   marca:
     fontFamily: "Bowlby One, Arial Black, sans-serif"
     fontSize: "1.5rem"
@@ -139,6 +149,39 @@ components:
   pilula-navegacao-ativa:
     backgroundColor: "{colors.bm-chocolate}"
     textColor: "{colors.bm-manteiga}"
+  aba-painel:
+    backgroundColor: "{colors.bm-balde}"
+    textColor: "{colors.bm-chocolate}"
+    typography: "{typography.rotulo}"
+    rounded: "{rounded.full}"
+    height: "44px"
+    padding: "0 16px"
+  aba-painel-ativa:
+    backgroundColor: "{colors.bm-chocolate}"
+    textColor: "{colors.bm-manteiga}"
+  chip:
+    backgroundColor: "{colors.bm-balde}"
+    textColor: "{colors.bm-chocolate}"
+    typography: "{typography.rotulo}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "6px 14px"
+  chip-ativo:
+    backgroundColor: "{colors.bm-chocolate}"
+    textColor: "{colors.bm-manteiga}"
+  chip-negativo:
+    backgroundColor: "{colors.bm-rosa-claro}"
+    textColor: "{colors.bm-vinho}"
+  cabecalho-pagina:
+    backgroundColor: "{colors.bm-chocolate}"
+    textColor: "{colors.bm-balde}"
+    rounded: "{rounded.2xl}"
+    padding: "28px 32px"
+  caixa-motivo:
+    backgroundColor: "{colors.bm-palha}"
+    textColor: "{colors.bm-chocolate}"
+    rounded: "{rounded.xl}"
+    padding: "12px 14px"
   etiqueta:
     backgroundColor: "{colors.bm-chocolate}"
     textColor: "{colors.bm-manteiga}"
@@ -189,7 +232,9 @@ O CineMatch é o balcão de pipoca e doces do cinema. O chão da página é amar
 
 O clima é claro, quente e brincalhão sem ficar infantil. A brincadeira mora em poucos objetos (o toldo, o balde, a senha, as pipocas caindo), e todo o resto é leitura limpa em Figtree sobre papel. A página é pensada primeiro para o celular, porque o CineMatch vai virar app: no celular tudo vem numa coluna, com o pedido ao alcance do polegar; no computador, o quadro ocupa a largura toda e o balcão divide pedido e vitrine.
 
-O movimento é um momento só, com autoria: pipocas caem atrás do conteúdo, em três camadas de profundidade, e caem mais quando a pessoa rola; o balde enche quando aparece; a espera mostra a pipoca estourando no lugar de um spinner. O texto da frente nunca se mexe enquanto é lido, e tudo para quando o sistema pede menos movimento.
+O movimento é um momento só, com autoria: nas telas de entrada, pipocas caem atrás do conteúdo, em três camadas de profundidade, e caem mais quando a pessoa rola; o balde enche quando aparece; a espera mostra a pipoca estourando no lugar de um spinner. O texto da frente nunca se mexe enquanto é lido, e tudo para quando o sistema pede menos movimento.
+
+O painel (Para você, Pesquisar, Quero ver, Já vi, Meu gosto) é uma tela de uso: a organização é a de um app comum (menu de abas, lista, detalhes em janela), e o mundo entra só pela letra, pelas cores, pela densidade e por um movimento de assinatura, o balde de match em cada recomendação. Lá não chove pipoca.
 
 **Key Characteristics:**
 - Chão manteiga em página inteira; nada de fundo branco ou creme.
@@ -256,6 +301,7 @@ Um amarelo manteiga que domina a página, uma cereja para agir e um chocolate no
 - **Ordem no celular:** toldo → placa da marca → quadro com a promessa → vitrine (balde e senha lado a lado) → papel do pedido → cardápio → rodapé. O formulário fica na metade de baixo, ao alcance do polegar.
 - **Computador (1024px+):** contêiner de até 1280px com 48px de margem. O quadro ocupa a largura toda, com o letreiro à esquerda e o texto de apoio à direita, alinhados pela base. Embaixo, o balcão em duas colunas: o pedido à esquerda (520px a partir de 1280px; meia largura entre 1024 e 1279px) e a vitrine à direita, com a senha no alto e o balde embaixo, sem se cobrirem.
 - **Combos:** no celular, um embaixo do outro, com o recomendado primeiro; no computador, o recomendado ocupa a coluna maior (1.3fr) nas duas linhas e os outros dois empilham ao lado.
+- **Painel:** a partir de 768px, coluna lateral de 210px com as abas e conteúdo ao lado (32–40px de espaço). No celular, as abas viram uma faixa rolável presa no topo, com fundo manteiga e borda chocolate de 3px embaixo. Cada página abre com o cabeçalho de página (quadro chocolate compacto) e as recomendações vêm em uma coluna, porque ao lado do menu dois cards por linha ficariam estreitos demais.
 - **Ritmo:** 24px entre blocos no celular e 36px no computador; 16px entre campos; 20–28px de respiro dentro dos papéis (40–44px no quadro e no combo recomendado em telas grandes).
 - **Pontos de quebra:** 640, 1024 e 1280px.
 
@@ -284,6 +330,12 @@ Generosos e com cara de pedido.
 - **Link:** Figtree 700 em cereja-escuro, sublinhado de 2px afastado 4px; hover em chocolate. Usado em "Esqueci minha senha" e "Voltar para entrar", sempre com área de toque estendida.
 - **Foco:** contorno chocolate de 3px afastado 3px em tudo que é interativo.
 
+### Chips de filtro
+Pílulas balde com borda chocolate de 2px e 40px de altura. Selecionado: chocolate com letra manteiga e `aria-pressed`. Negativo (tema bloqueado, gênero evitado): rosa-claro com texto e borda vinho, com o ícone de proibido. Seletores de opção única (Tipo, Tamanho da série) usam um trilho palha com a opção ativa em pílula chocolate.
+
+### Interruptor
+Trilho de 56×32px com borda chocolate de 2px: palha quando desligado, cereja quando ligado. A bolinha é balde com borda chocolate. Usa `role="switch"`.
+
 ### Abas (Criar conta | Entrar)
 Trilho palha em pílula com 4px de folga; a aba ativa vira pílula cereja com texto balde, a inativa fica em chocolate. 44px de altura. São botões com `aria-pressed`.
 
@@ -298,7 +350,20 @@ Trilho palha em pílula com 4px de folga; a aba ativa vira pílula cereja com te
 - **Quadro:** bloco chocolate de cantos de 16px com letreiro balde e texto de apoio creme; o destaque dentro dele usa manteiga.
 - **Combo:** papel clicável inteiro; o recomendado ganha a etiqueta cereja "O MAIS PEDIDO", título maior, botão principal e, no computador, um balde cheio.
 
+### Cabeçalho de página (painel)
+Quadro chocolate de cantos de 16px no topo de cada aba: título em Bowlby (2rem no celular, 3rem no computador), uma linha de apoio em creme e as ações da página como botões secundários balde à direita (embaixo, no celular).
+
+### Card de recomendação
+Papel com o pôster à esquerda ocupando a altura toda (no celular, em cima, cortado em 16:10), separado por uma borda chocolate de 3px. À direita: título em Bowlby, o selo de match (balde pequeno + número + palavra) no canto, metadados em caramelo, gêneros em pílulas palha, a caixa "Por que pra você" (fundo palha, rótulo em Bowlby cereja-escuro, etiqueta "IA" quando a explicação vem da IA, temas em comum em pílulas de contorno cereja), sinopse, notas externas (TMDB, IMDb, RT, MC) em caixinhas com o número em Bowlby, "O que o público diz" recolhível, o selo "Na Netflix Brasil", o botão vermelho "Abrir na Netflix" e "Trailer". No pé, as três reações (Já vi, Quero ver, Não me interessa) com ícones; "Quero ver" marcado fica chocolate.
+
+### Janela de detalhes e diálogos
+Janela modal em papel balde com contorno chocolate de 3px sobre véu chocolate a 60%. No celular sobe de baixo, como painel. Botão de fechar redondo de 44px com borda chocolate. Títulos de seção em Bowlby ("Sinopse", "Notas", "Elenco"); fotos do elenco em círculos com borda chocolate (a inicial em Bowlby quando não há foto).
+
+### Avisos (toast) e estados
+Toast em papel com borda de 3px no pé da tela (vinho sobre rosa-claro quando é erro). Estado vazio: papel com borda tracejada chocolate, ícone (o balde vazio quando falta perfil), título em Bowlby e uma ação. Estado de erro: rosa-claro com borda vinho, ícone de aviso e "Tentar de novo".
+
 ### Navigation
+- **Abas do painel:** pílulas balde de 44px com ícone SVG e nome; a ativa vira chocolate com letra manteiga. "Para você" usa a própria pipoca como ícone.
 - **Toldo:** faixa de listras cereja/balde de 32px, 40–44px de altura, com borda chocolate de 5px embaixo.
 - **Placa da marca:** "CineMatch" em Bowlby manteiga sobre chocolate, pendurada no toldo à esquerda.
 - **Links (logado):** pílulas balde com borda chocolate de 2px, 44px de altura; a ativa vira chocolate com texto manteiga. Somem abaixo de 640px e vão para o menu da conta.
@@ -311,8 +376,8 @@ Balde listrado em SVG cujo monte de pipoca sobe até o % de match. A parte que f
 ### Senha de Pedido (assinatura)
 Papel inclinado 3° com a etiqueta "EXEMPLO" quando é ilustrativa. Leva o título em Bowlby, o selo de match manteiga em pílula com a palavra ao lado, o motivo em caramelo ("Porque você amou …"), "Na Netflix Brasil" em menta com ícone de check e, no pé, o canhoto tracejado com "Senha Nº 07".
 
-### Chuva de Pipoca (assinatura)
-Até 16 pipocas (9 no celular) em três camadas de 16, 22 e 30px, caindo atrás do conteúdo num único `requestAnimationFrame`, cada camada com velocidade própria e um pouco mais rápida quando a página rola. Para quando a aba fica oculta e fica parada com "reduzir movimento".
+### Chuva de Pipoca (assinatura das telas de entrada)
+Até 16 pipocas (9 no celular) em três camadas de 16, 22 e 30px, caindo atrás do conteúdo num único `requestAnimationFrame`, cada camada com velocidade própria e um pouco mais rápida quando a página rola. Para quando a aba fica oculta e fica parada com "reduzir movimento". Só aparece no Login, na escolha de combo e na nova senha; nunca atrás de listas.
 
 ### Estourando (espera)
 Três pipocas que estouram em sequência, com o texto do que está acontecendo ("Estourando a pipoca…", "Conferindo o link…"). Substitui o spinner.
@@ -331,6 +396,7 @@ Papel com o título "No cardápio" e uma lista no formato de cardápio: item, li
 - **Do** montar a versão de celular como uma composição própria, com a ação principal na metade de baixo.
 - **Do** manter o movimento ambiente atrás do conteúdo, num relógio só, e desligá-lo com `prefers-reduced-motion`.
 - **Do** marcar toda recomendação ilustrativa com a etiqueta "EXEMPLO".
+- **Do** abrir cada página do painel com o cabeçalho de página e mostrar o match de cada recomendação com o balde.
 
 ### Don't:
 - **Don't** trocar o chão manteiga por branco, creme ou fundo escuro.
@@ -340,4 +406,6 @@ Papel com o título "No cardápio" e uma lista no formato de cardápio: item, li
 - **Don't** usar Bowlby One em parágrafos, rótulos de campo ou botões secundários.
 - **Don't** usar cereja comum em texto menor que 24px.
 - **Don't** pôr sombra em papéis em repouso nem sombra dura deslocada.
+- **Don't** pôr movimento ambiente (como a chuva de pipoca) atrás de listas e telas de uso.
+- **Don't** usar texto menor que 12px.
 - **Don't** remover a atribuição TMDB / JustWatch / Trakt do rodapé.

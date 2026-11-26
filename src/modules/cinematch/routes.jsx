@@ -1,8 +1,6 @@
 import { lazy } from 'react';
 import { Route } from 'react-router';
 import RequireAuth from '../../shared/auth/RequireAuth.jsx';
-import AppLayout from '../../shared/layout/AppLayout.jsx';
-import AttributionFooter from './components/AttributionFooter.jsx';
 import LayoutBomboniere from './components/bomboniere/LayoutBomboniere.jsx';
 import Entrada from './pages/Entrada.jsx';
 import Login from './pages/Login.jsx';
@@ -26,36 +24,18 @@ export const cinematchModule = {
   nome: 'CineMatch',
   basePath: '/cinematch',
   routes: (
-    <Route path="/cinematch">
-      {/* Telas de entrada já no visual novo (Bomboniere). O resto migra na próxima rodada do redesign. */}
-      <Route element={<LayoutBomboniere />}>
-        <Route path="login" element={<Login />} />
-        {/* Sem RequireAuth: a sessão de recuperação chega pelo link do email, e a página trata link vencido */}
-        <Route path="nova-senha" element={<NovaSenha />} />
-        <Route path="inicio" element={protegida(<Escolha />)} />
-      </Route>
-
-      <Route
-        element={
-          <AppLayout
-            title="CineMatch"
-            homePath="/cinematch"
-            footer={<AttributionFooter />}
-            links={[
-              { to: '/cinematch/app/para-voce', texto: 'Recomendações' },
-              { to: '/cinematch/inicio', texto: 'Novo perfil' },
-            ]}
-          />
-        }
-      >
-        <Route index element={<Entrada />} />
-        <Route path="configuracao" element={<Configuracao />} />
-        <Route path="historico" element={protegida(<Historico />)} />
-        <Route path="quiz" element={protegida(<Quiz />)} />
-        <Route path="combinado" element={protegida(<Combinado />)} />
-        <Route path="app" element={protegida(<Dashboard />)} />
-        <Route path="app/:aba" element={protegida(<Dashboard />)} />
-      </Route>
+    <Route path="/cinematch" element={<LayoutBomboniere />}>
+      <Route index element={<Entrada />} />
+      <Route path="login" element={<Login />} />
+      {/* Sem RequireAuth: a sessão de recuperação chega pelo link do email, e a página trata link vencido */}
+      <Route path="nova-senha" element={<NovaSenha />} />
+      <Route path="configuracao" element={<Configuracao />} />
+      <Route path="inicio" element={protegida(<Escolha />)} />
+      <Route path="historico" element={protegida(<Historico />)} />
+      <Route path="quiz" element={protegida(<Quiz />)} />
+      <Route path="combinado" element={protegida(<Combinado />)} />
+      <Route path="app" element={protegida(<Dashboard />)} />
+      <Route path="app/:aba" element={protegida(<Dashboard />)} />
     </Route>
   ),
 };

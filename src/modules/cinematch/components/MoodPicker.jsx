@@ -5,11 +5,11 @@ export const TEMPOS = [
   { id: 'maratona', texto: 'Maratona' },
 ];
 export const CLIMAS = [
-  { id: 'leve', texto: '☀️ Leve' },
-  { id: 'intenso', texto: '⚡ Intenso' },
-  { id: 'pensar', texto: '🧠 Para pensar' },
-  { id: 'rir', texto: '😂 Para rir' },
-  { id: 'chorar', texto: '😭 Para chorar' },
+  { id: 'leve', texto: 'Leve' },
+  { id: 'intenso', texto: 'Intenso' },
+  { id: 'pensar', texto: 'Para pensar' },
+  { id: 'rir', texto: 'Para rir' },
+  { id: 'chorar', texto: 'Para chorar' },
 ];
 
 export default function MoodPicker({ tempo, clima, onChange }) {
