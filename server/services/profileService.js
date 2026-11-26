@@ -19,6 +19,7 @@ import * as movielens from './movielensService.js';
 import { limparHistorico } from './historyService.js';
 import { montarBase } from './movielensBase.js';
 import { montarBaseSeries, prepararSeries } from './seriesService.js';
+import { aplicarRespostasAoHistorico } from './respostas.js';
 import { construirAssinatura, resumoAssinatura } from './tasteSignature.js';
 import { getTitle, keywordId } from './tmdbService.js';
 
@@ -397,7 +398,11 @@ export async function gerarPerfil(db, userId) {
 
   // Prepara o componente de séries em segundo plano (catálogo, fichas e Trakt das séries desta pessoa):
   // quem acabou de importar o histórico recebe as recomendações sem esperar tudo isso na primeira vez
-  prepararSeries(montarBaseSeries(dados)).catch((e) => console.warn('[series] preparação em segundo plano:', e.message));
+  // e já escolhe as Perguntas rápidas (a ordem depende de quanto cada título pesa nas recomendações)
+  prepararSeries(montarBaseSeries(dados))
+    .then(() => import('./perguntasService.js'))
+    .then(({ proximasPerguntas }) => proximasPerguntas(db, userId))
+    .catch((e) => console.warn('[series] preparação em segundo plano:', e.message));
 
   return final;
 }
@@ -408,7 +413,9 @@ export async function gerarPerfil(db, userId) {
  * esconde parte dos títulos e refaz o perfil sem eles.
  * opcoes.usarIA: false para uma versão determinística; opcoes.anterior: perfil anterior (guarda os temas bloqueados).
  */
-export async function construirPerfilDeDados(dados, { usarIA = true, anterior = null } = {}) {
+export async function construirPerfilDeDados(dadosOriginais, { usarIA = true, anterior = null } = {}) {
+  // Séries largadas que a pessoa disse "Ainda vou ver" / "Outro motivo" deixam de contar contra
+  const dados = { ...dadosOriginais, historico: aplicarRespostasAoHistorico(dadosOriginais.historico, dadosOriginais.titulos) };
   const temQuiz = dados.quiz.some((r) => r.option_ids?.length || r.comentario);
   const temHistorico = dados.historico.some((h) => h.tmdb_id);
 

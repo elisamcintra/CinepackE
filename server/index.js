@@ -15,6 +15,7 @@ import recommendationRoutes from './routes/recommendations.js';
 import searchRoutes from './routes/search.js';
 import titleRoutes from './routes/title.js';
 import userTitlesRoutes from './routes/userTitles.js';
+import perguntasRoutes from './routes/perguntas.js';
 import * as movielens from './services/movielensService.js';
 
 const app = express();
@@ -44,6 +45,7 @@ app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/title', titleRoutes);
 app.use('/api/user-titles', userTitlesRoutes);
+app.use('/api/perguntas', perguntasRoutes);
 
 // Rota não encontrada
 app.use('/api', (req, res) => {

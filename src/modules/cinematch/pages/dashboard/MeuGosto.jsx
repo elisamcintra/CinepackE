@@ -9,6 +9,7 @@ import { cmApi } from '../../lib/api.js';
 import { dataCurta } from '../../lib/format.js';
 import { useDashboard } from './DashboardContext.js';
 import { BaseMovielens, TemasBloqueados } from './MeuGostoMovielens.jsx';
+import { MelhorarRecomendacoes } from '../../components/PerguntasRapidas.jsx';
 
 const FONTES = { quiz: 'Quiz', historico: 'Histórico da Netflix', combinado: 'Histórico + Quiz' };
 const DURACOES = {
@@ -140,6 +141,8 @@ export default function MeuGosto() {
           <Tags titulo="Temas dos títulos que você rejeitou" itens={p.assinatura_resumo.temas_evitados} />
         </div>
       )}
+
+      <MelhorarRecomendacoes />
 
       <BaseMovielens />
       {p.mineracao && <Mineracao dados={p.mineracao} abrirDetalhes={abrirDetalhes} />}

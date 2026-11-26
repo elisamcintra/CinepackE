@@ -32,6 +32,11 @@ export const cmApi = {
   marcar: (item) => api('/api/user-titles', { method: 'POST', body: item }),
   marcarLote: (itens) => api('/api/user-titles/lote', { method: 'POST', body: { itens } }),
   desmarcar: (tipo, id) => api(`/api/user-titles/${tipo}/${id}`, { method: 'DELETE' }),
+
+  // Perguntas rápidas (só toques)
+  perguntas: () => api('/api/perguntas'),
+  resumoPerguntas: () => api('/api/perguntas/resumo'),
+  responderPergunta: (resposta) => api('/api/perguntas/resposta', { method: 'POST', body: resposta }),
 };
 
 // Dados mínimos de um título guardados junto com Já vi / Quero ver (para as listas)

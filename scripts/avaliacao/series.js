@@ -13,6 +13,10 @@
 // Critério de aceite (fixado ANTES de rodar): a versão (4) precisa SUBIR o NDCG@10, não pode baixar o HitRate@10
 // e não pode baixar o AUC mais que 0,02. Se não passar, o componente é revertido.
 //
+// PERGUNTAS RÁPIDAS: se a pessoa já respondeu, a versão (4) também roda "sem as respostas" (o treino ignora as
+// respostas, mas as séries escondidas e os rótulos são os mesmos). Critério fixado antes: com as respostas, o
+// NDCG@10 precisa subir e o AUC precisa chegar a pelo menos 0,55.
+//
 // Uso: node --env-file=server/.env scripts/avaliacao/series.js --email=pessoa@exemplo.com
 // Saída: dados/avaliacao/series-<id>.json e .md (fora do Git: contém os títulos da pessoa)
 
@@ -139,6 +143,10 @@ const VERSOES = {
 };
 const SO = { so_conteudo: 'Só o conteúdo (diagnóstico)', so_trakt: 'Só o Trakt (diagnóstico)' };
 
+const ehResposta = (t) => t.origem === 'pergunta' || String(t.motivo || '').startsWith('pergunta:');
+const temRespostas = dados.titulos.some(ehResposta);
+if (temRespostas) VERSOES.app_sem_respostas = { nome: '(4) sem as respostas das Perguntas rápidas', escala: { ...ESCALA_SERIES }, semRespostas: true };
+
 const inicio = Date.now();
 const positivos = embaralhar(itens.filter((x) => x.rotulo === 1), sorteador(42));
 const negativos = embaralhar(itens.filter((x) => x.rotulo === 0), sorteador(43));
@@ -168,9 +176,21 @@ for (let p = 0; p < 5; p++) {
   const prep = await prepararSeries(montarBaseSeries(treino), { extras: ids });
   if (prep.base.itens.some((x) => fora.has(x.tmdb_id))) throw new Error('vazamento: série escondida na base de treino');
 
+  // Versão "sem as respostas": o mesmo treino, mas ignorando o que a pessoa respondeu nas Perguntas rápidas
+  let semResp = null;
+  if (temRespostas) {
+    const treino2 = { ...treino, titulos: treino.titulos.filter((t) => !ehResposta(t)) };
+    const perfil2 = await construirPerfilDeDados(treino2, { usarIA: false });
+    const sinais2 = new Map();
+    const excluir2 = new Set(treino2.titulos.filter((t) => t.status === 'ja_vi' || t.status === 'nao_interessa').map((t) => chaveTitulo(t.tipo, t.tmdb_id)));
+    await candidatosDasSementes(perfil2, excluir2, sinais2);
+    semResp = { perfil: perfil2, sinais: sinais2, prep: await prepararSeries(montarBaseSeries(treino2), { extras: ids }) };
+  }
+
   const linha = { parte: p + 1, escondidos: escondidos.length };
   for (const [v, cfg] of Object.entries(VERSOES)) {
-    const lista = await ranquear(titulos, { ...perfil, base_movielens: null }, { sinais, quantidadeIA: 0, series: cfg.escala ? prep : null, escalaSeries: cfg.escala || undefined });
+    const ctx = cfg.semRespostas ? semResp : { perfil, sinais, prep };
+    const lista = await ranquear(titulos, { ...ctx.perfil, base_movielens: null }, { sinais: ctx.sinais, quantidadeIA: 0, series: cfg.escala ? ctx.prep : null, escalaSeries: cfg.escala || undefined });
     const m = metricas(lista.map((t) => t.tmdb_id), escondidos);
     (resultados[v] ||= []).push(m);
     linha[v] = m.ndcg;
@@ -206,6 +226,14 @@ const criterio = {
   partes_em_que_ndcg_subiu: porParte.filter((x) => x.conteudo_trakt > x.atual).length,
 };
 criterio.aprovado = criterio.ndcg_sobe && criterio.hit_nao_cai && criterio.auc_ate_menos_002;
+const respostas = temRespostas
+  ? {
+      respondidas: dados.titulos.filter(ehResposta).length,
+      ndcg_sobe: resumo.conteudo_trakt.ndcg_10 > resumo.app_sem_respostas.ndcg_10,
+      auc_chega_055: resumo.conteudo_trakt.auc >= 0.55,
+    }
+  : null;
+if (respostas) respostas.aprovado = respostas.ndcg_sobe && respostas.auc_chega_055;
 
 const saida = {
   gerado_em: new Date().toISOString(),
@@ -217,6 +245,7 @@ const saida = {
   resumo,
   por_parte: porParte,
   criterio,
+  perguntas_rapidas: respostas,
   filmes_iguais_com_e_sem_componente: filmesIguais,
   filmes_comparados: filmes.length,
   exemplos,
@@ -245,6 +274,10 @@ const md = [
   ...porParte.map((x) => `| ${x.parte} | ${x.escondidos} | ${nd(x.atual)} | ${nd(x.conteudo)} | ${nd(x.trakt)} | ${nd(x.conteudo_trakt)} |`),
   '',
   `**Critério de aceite (fixado antes):** NDCG sobe ${criterio.ndcg_sobe ? '✅' : '❌'} · HitRate não cai ${criterio.hit_nao_cai ? '✅' : '❌'} · AUC cai no máximo 0,02 ${criterio.auc_ate_menos_002 ? '✅' : '❌'} → **${criterio.aprovado ? 'APROVADO' : 'REPROVADO'}** (NDCG subiu em ${criterio.partes_em_que_ndcg_subiu} de 5 partes).`,
+  '',
+  respostas
+    ? `**Perguntas rápidas (${respostas.respondidas} respostas), critério fixado antes:** NDCG sobe com as respostas ${respostas.ndcg_sobe ? '✅' : '❌'} (${nd(resumo.app_sem_respostas.ndcg_10)} → ${nd(resumo.conteudo_trakt.ndcg_10)}) · AUC ≥ 0,55 ${respostas.auc_chega_055 ? '✅' : '❌'} (${nd(resumo.app_sem_respostas.auc)} → ${nd(resumo.conteudo_trakt.auc)}) → **${respostas.aprovado ? 'APROVADO' : 'REPROVADO'}**`
+    : 'Perguntas rápidas: nenhuma resposta ainda.',
   '',
   `Filmes: com e sem o componente, as ${filmes.length} posições e notas são ${filmesIguais ? 'idênticas ✅' : 'DIFERENTES ❌'}.`,
   '',

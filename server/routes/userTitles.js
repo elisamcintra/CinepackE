@@ -42,7 +42,7 @@ function validarItem(i) {
 }
 
 // A cada 5 avaliações novas, recalcula o perfil em segundo plano
-async function talvezAtualizarPerfil(req) {
+export async function talvezAtualizarPerfil(req) {
   const userId = req.user.id;
   if (atualizandoPerfil.has(userId)) return false;
   const linha = await carregarPerfil(req.db);

@@ -4,6 +4,7 @@ import { EmptyState, ErrorState } from '../../../../shared/ui/States.jsx';
 import FilterForm from '../../components/FilterForm.jsx';
 import MoodPicker from '../../components/MoodPicker.jsx';
 import { MovieGrid } from '../../components/MovieCard.jsx';
+import { ConvitePerguntas } from '../../components/PerguntasRapidas.jsx';
 import { cmApi } from '../../lib/api.js';
 import { dataCurta } from '../../lib/format.js';
 import { useDashboard } from './DashboardContext.js';
@@ -31,7 +32,8 @@ export default function ParaVoce() {
       setEstado((e) => ({ ...e, carregando: true, erro: null }));
       cmApi
         .recomendacoes({ humor: humor.clima, tempo: humor.tempo, forcar })
-        .then((dados) => setEstado({ dados }))
+        // _origem: as reações feitas aqui (e nos detalhes abertos daqui) contam na taxa de aprovação
+        .then((dados) => setEstado({ dados: { ...dados, itens: (dados.itens || []).map((t) => ({ ...t, _origem: 'para_voce' })) } }))
         .catch((e) => setEstado({ erro: e.message, semPerfil: e.status === 404 }));
     },
     [humor]
@@ -82,6 +84,8 @@ export default function ParaVoce() {
           🔄 Atualizar recomendações
         </button>
       </header>
+
+      <ConvitePerguntas onConcluir={() => carregar()} />
 
       <MoodPicker tempo={humor.tempo} clima={humor.clima} onChange={setHumor} />
 

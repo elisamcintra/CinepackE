@@ -8,6 +8,7 @@
 //       "Não me interessa": −0,6
 //       histórico: o peso da importação (1 / 0,7 / 0,4 pelos episódios vistos; −0,3 = largou no começo)
 //       "Já vi" marcado no app, sem nota e fora do histórico: +0,4
+//       série largada que a pessoa disse "Ainda vou ver" / "Outro motivo" (Perguntas rápidas): 0 (neutra)
 //   - CANDIDATOS: o catálogo INTEIRO de séries da Netflix BR (~3.500), mais qualquer série que chegue por outra fonte.
 //   - SÓ SÉRIES: filmes nunca recebem estes pontos (são contados como descartados).
 //
@@ -19,6 +20,7 @@
 //   só por terem um componente a mais.
 
 import { semNome } from '../../src/modules/cinematch/lib/nomesHistorico.js';
+import { aplicarRespostasAoHistorico } from './respostas.js';
 import { fichasDasSeries } from './seriesFichas.js';
 import { montarIndice, similaridadeSeries } from './seriesConteudo.js';
 import { catalogoSeriesNetflix } from './tmdbService.js';
@@ -34,7 +36,7 @@ const arred = (v, casas = 4) => Math.round(v * 10 ** casas) / 10 ** casas;
 /** Base de séries da pessoa: TODAS as séries, cada uma com o seu peso (ver as regras no topo). */
 export function montarBaseSeries({ historico = [], titulos = [] } = {}) {
   const porId = new Map();
-  for (const h of historico) {
+  for (const h of aplicarRespostasAoHistorico(historico, titulos)) {
     if (h.tipo !== 'tv' || !h.tmdb_id || semNome(h.titulo_original)) continue;
     const w = Number(h.peso) || 0;
     const atual = porId.get(h.tmdb_id);
@@ -62,7 +64,7 @@ export function montarBaseSeries({ historico = [], titulos = [] } = {}) {
 export async function carregarBaseSeries(db) {
   const [hist, titulos] = await Promise.all([
     db.from('watch_history_import').select('titulo_original, titulo_tmdb, tmdb_id, tipo, peso').eq('tipo', 'tv').limit(5000),
-    db.from('user_titles').select('tmdb_id, tipo, status, nota, dados').eq('tipo', 'tv').limit(5000),
+    db.from('user_titles').select('tmdb_id, tipo, status, nota, motivo, dados').eq('tipo', 'tv').limit(5000),
   ]);
   for (const r of [hist, titulos]) if (r.error) throw r.error;
   return montarBaseSeries({ historico: hist.data || [], titulos: titulos.data || [] });

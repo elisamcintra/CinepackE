@@ -14,7 +14,7 @@ export function useMarcarTitulo(aoMarcar) {
   const toast = useToast();
 
   return useCallback(
-    async (titulo, { status, nota = null, motivo = null }) => {
+    async (titulo, { status, nota = null, motivo = null, origem = null }) => {
       try {
         if (status === null) {
           await cmApi.desmarcar(titulo.tipo, titulo.tmdb_id);
@@ -26,6 +26,8 @@ export function useMarcarTitulo(aoMarcar) {
             status,
             nota,
             motivo,
+            // Reações às recomendações contam na taxa de aprovação (ver Perguntas rápidas)
+            origem: origem || titulo._origem || undefined,
             dados: dadosDoTitulo(titulo),
           });
           toast(MENSAGENS[status]);
